@@ -229,6 +229,9 @@ export function wrapPolicyPage(shellHtml, policyHtml, route, depthOverride) {
     /<meta\b[^>]*(?:property|name)=["'](?:og|twitter):(?:url|title|description)["'][^>]*>/gi,
     '',
   );
+  // Keep the policy page's own description (search engines show it).
+  const desc = String(policyHtml).match(/<meta\b[^>]*name=["']description["'][^>]*>/i);
+  if (desc) out = out.replace(/<\/title>/i, () => `</title>${desc[0]}`);
   out = stripUntilStable(
     out,
     /<script\b[^>]*type=["']application\/ld\+json["'][^>]*>[\s\S]*?<\/script\b[^>]*>/gi,
