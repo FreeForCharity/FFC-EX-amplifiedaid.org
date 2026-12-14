@@ -148,6 +148,17 @@ def rebuild_articles():
                            'Do you know the causes of global hunger? Meet the Global Famine Family.', body))
 
 
+def add_article_banner():
+    """The live post showed its LinkedIn header banner as the featured image (round 2 review)."""
+    p = 'articles/making-content-to-end-hunger/index.html'
+    h = rd(p)
+    if 'li-article-header-banner' not in h and '<div class="embed-card aa-article-body">' in h:
+        img = ('<img src="../../assets/images/articles/li-article-header-banner-1080x675.png" '
+               'alt="Welcome to Amplified Aid: Making Content to End Hunger" width="1080" height="675">')
+        h = h.replace('<div class="embed-card aa-article-body">', '<div class="embed-card aa-article-body">\n' + img, 1)
+        wr(p, h)
+
+
 # ---------------------------------------------------------------- about
 MENU_CSS = '''<style id="aa-phone-menu">
 .aa-menu-toggle{display:none;border:0;background:transparent;font-family:"Montserrat",sans-serif;font-weight:900;letter-spacing:.12em;color:var(--blue-2,#0596ff);font-size:.9rem;padding:.75rem;cursor:pointer}
@@ -334,6 +345,7 @@ def fix_head_meta():
 if __name__ == '__main__':
     fix_manifest()
     rebuild_articles()
+    add_article_banner()
     fix_about()
     fix_phone_menus()
     fix_all()

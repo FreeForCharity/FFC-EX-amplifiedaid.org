@@ -130,9 +130,9 @@ export async function write404(outDir) {
   if (!existsSync(shellPath)) return false
   const shell = readFileSync(shellPath, 'utf8')
   const page =
-    '<html><head><title>Page not found | Harmony Center Foundation</title></head><body><main>' +
+    '<html><head><title>Page not found | Amplified Aid</title></head><body><main>' +
     '<h1>Page not found</h1><p>Sorry, the page you were looking for is not here.</p>' +
-    '<p><a href="./">Go to the home page</a></p></main></body></html>'
+    '<p style="margin-top:1.5rem"><a class="btn btn-primary" href="./">Go to the home page</a></p></main></body></html>'
   let html = wrapPolicyPage(shell, page, '', 0)
   if (!html) return false
   const base =

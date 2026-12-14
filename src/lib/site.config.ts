@@ -207,7 +207,7 @@ export const siteConfig: SiteConfig = {
     'Amplified Aid uses music, art, and storytelling campaigns to raise awareness, action, and revenue for trusted organizations fighting global hunger and inequality.',
   url: 'https://freeforcharity.github.io',
   twitterHandle: '',
-  contactEmail: '',
+  contactEmail: 'support@amplifiedaid.org',
   keywords: ['Amplified Aid'],
   themeColor: '#ffffff',
   vulnerabilityDisclosurePath: '/vulnerability-disclosure-policy',
@@ -226,7 +226,6 @@ export const siteConfig: SiteConfig = {
   // charities by default. Set it only for a genuine "a project of"
   // fiscal-sponsorship relationship.
   pending: [
-    'email',
     'phone',
     'address',
     'ein',
