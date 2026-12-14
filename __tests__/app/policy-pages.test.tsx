@@ -7,9 +7,13 @@ import DonationPolicyPage, { metadata as donationMeta } from '../../src/app/dona
 import SecurityAckPage, {
   metadata as securityMeta,
 } from '../../src/app/security-acknowledgements/page'
-import CookiePolicyPage, { metadata as cookieMeta } from '../../src/app/cookie-policy/page'
+import CookiePolicyPage, {
+  metadata as cookieMeta,
+} from '../../_disabled_template_routes/cookie-policy/page'
 import TermsPage, { metadata as termsMeta } from '../../src/app/terms-of-service/page'
-import PrivacyPage, { metadata as privacyMeta } from '../../src/app/privacy-policy/page'
+import PrivacyPage, {
+  metadata as privacyMeta,
+} from '../../_disabled_template_routes/privacy-policy/page'
 import VulnDisclosurePage, {
   metadata as vulnMeta,
 } from '../../src/app/vulnerability-disclosure-policy/page'

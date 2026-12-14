@@ -2,7 +2,7 @@ import React from 'react'
 import { render, screen, within } from '@testing-library/react'
 import { axe, toHaveNoViolations } from 'jest-axe'
 import Footer from '../../src/components/footer'
-import RootPage from '../../src/app/page'
+import RootPage from '../../_disabled_template_routes/page'
 import { routes } from '../../src/app/sitemap'
 import { PENDING_TEXT, isPending, type PendingField, siteConfig } from '../../src/lib/site.config'
 

@@ -1,8 +1,8 @@
 import React from 'react'
 import { render } from '@testing-library/react'
 
-import PrivacyPage from '../../src/app/privacy-policy/page'
-import CookiePolicyPage from '../../src/app/cookie-policy/page'
+import PrivacyPage from '../../_disabled_template_routes/privacy-policy/page'
+import CookiePolicyPage from '../../_disabled_template_routes/cookie-policy/page'
 import TermsPage from '../../src/app/terms-of-service/page'
 import VulnDisclosurePage from '../../src/app/vulnerability-disclosure-policy/page'
 import SecurityAckPage from '../../src/app/security-acknowledgements/page'

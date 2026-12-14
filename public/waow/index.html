@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Amplified Aid Zero Hunger Zone featuring WAOW: We Are One World, the Global Famine Family, SDG 2 action tools, and music-powered hunger relief." />
+<meta name="theme-color" content="#155DFF" />
+<title>WAOW | Amplified Aid</title>
+
+
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<style>
+:root{--blue:#155dff;--purple:#8a35ff;--pink:#ef3fa6;--red:#ff1717;--orange:#ff6433;--gold:#ffc247;--ink:#10162f;--text:#263149;--muted:#627089;--white:#fff;--soft:#f8fbff;--radius:28px;--shadow:0 22px 70px rgba(21,93,255,.12);--gradient:linear-gradient(100deg,var(--blue),var(--purple),var(--pink),var(--orange),var(--red));--waow:linear-gradient(100deg,#ff2a2a,#ff6433,#ffc247)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:"Open Sans",system-ui,sans-serif;color:var(--text);background:linear-gradient(180deg,#fff 0%,#f8fbff 42%,#fff 100%);overflow-x:hidden}a{text-decoration:none;color:inherit}img{max-width:100%;display:block}.page{width:min(1180px,calc(100% - 32px));margin:0 auto}.skip-link{position:absolute;top:-4rem;left:1rem;background:var(--ink);color:#fff;padding:.75rem 1rem;border-radius:999px;z-index:999}.skip-link:focus{top:1rem}
+.alert-bar{position:sticky;top:0;z-index:60;background:var(--waow);color:#fff;text-align:center;font-family:Montserrat,sans-serif;font-weight:900;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;padding:.65rem 1rem;box-shadow:0 12px 24px rgba(255,23,23,.16)}
+header{position:sticky;top:34px;z-index:50;backdrop-filter:blur(18px);background:rgba(255,255,255,.86);border-bottom:1px solid rgba(16,22,47,.08)}.nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:1rem}.brand img{width:68px;height:auto;object-fit:contain}.nav-links{display:none;align-items:center;gap:1.35rem;font-family:Montserrat,sans-serif;font-weight:800;font-size:.76rem;text-transform:uppercase;color:var(--ink)}.nav-links a{position:relative;padding:.5rem 0}.nav-links a:after{content:"";position:absolute;left:0;bottom:.15rem;width:0;height:3px;border-radius:999px;background:var(--gradient);transition:width .25s}.nav-links a:hover:after,.nav-links a:focus-visible:after,.nav-links a[aria-current=page]:after{width:100%}.mobile-menu-btn{font-family:Montserrat,sans-serif;font-weight:900;color:var(--blue);font-size:.78rem;text-transform:uppercase;background:#fff;border:2px solid rgba(21,93,255,.22);border-radius:999px;padding:.65rem 1rem;cursor:pointer}.mobile-menu{display:none;position:absolute;left:16px;right:16px;top:calc(100% + 8px);padding:1rem;background:rgba(255,255,255,.97);border:1px solid rgba(16,22,47,.10);border-radius:22px;box-shadow:0 18px 55px rgba(16,22,47,.16);z-index:80}.mobile-menu.is-open{display:grid;gap:.75rem}.mobile-menu a{font-family:Montserrat,sans-serif;font-weight:900;text-transform:uppercase;color:var(--ink);padding:.8rem;border-radius:16px}.mobile-menu a:hover,.mobile-menu a:focus-visible{background:rgba(21,93,255,.08)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:48px;padding:.85rem 1.15rem;border-radius:999px;font-family:Montserrat,sans-serif;font-weight:900;font-size:.82rem;text-transform:uppercase;letter-spacing:.02em;border:2px solid transparent;cursor:pointer;transition:transform .2s,box-shadow .2s}.btn:hover{transform:translateY(-2px)}.btn:focus-visible{outline:4px solid rgba(21,93,255,.28);outline-offset:3px}.btn-primary{color:#fff;background:var(--gradient);box-shadow:0 14px 30px rgba(255,23,23,.18)}.btn-blue{color:#fff;background:var(--blue);box-shadow:0 14px 30px rgba(21,93,255,.18)}.btn-waow{color:#160100;background:var(--waow);box-shadow:0 14px 30px rgba(255,100,51,.22)}.btn-hero-outline{color:#fff;background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.78);backdrop-filter:blur(10px)}.btn-outline{color:var(--blue);background:rgba(255,255,255,.88);border-color:rgba(21,93,255,.45)}.btn-light{background:#fff;color:var(--red)}.desktop-cta{display:none}
+section{padding:clamp(4.75rem,9vw,8rem) 0;position:relative}.eyebrow{font-family:Montserrat,sans-serif;font-weight:900;color:var(--blue);text-transform:uppercase;letter-spacing:.08em;font-size:.78rem;margin:0 0 .7rem}h1,h2,h3{font-family:Montserrat,sans-serif;color:var(--ink);line-height:1.02;margin:0}h1{font-size:clamp(3.1rem,11vw,6.8rem);font-weight:900;letter-spacing:-.07em}h2{font-size:clamp(2.1rem,8vw,4rem);font-weight:900;letter-spacing:-.055em}h3{font-size:1.22rem;font-weight:900;letter-spacing:-.03em}p{margin:0;font-size:1rem;line-height:1.75}.gradient-text{background:var(--gradient);-webkit-background-clip:text;background-clip:text;color:transparent}.waow-text{background:var(--waow);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero{min-height:calc(94vh - 110px);padding:clamp(5rem,12vw,9rem) 0;display:grid;align-items:center;overflow:hidden;isolation:isolate;background:linear-gradient(90deg,rgba(8,14,35,.86),rgba(8,14,35,.62) 42%,rgba(8,14,35,.18)),linear-gradient(180deg,rgba(255,255,255,0) 72%,#f8fbff),url('../assets/images/waow/waow-hero-background.png');background-size:cover;background-position:center;background-repeat:no-repeat}.hero:after{content:"";position:absolute;inset:auto 0 0;height:180px;background:linear-gradient(180deg,transparent,#f8fbff);z-index:-1}.hero-grid{display:grid;gap:2rem;align-items:center}.hero-copy{max-width:820px;color:#fff}.hero-copy .eyebrow,.hero-copy h1,.hero-copy p{color:#fff;text-shadow:0 16px 42px rgba(0,0,0,.3)}.hero-copy p{margin-top:1.25rem;max-width:47rem;font-size:clamp(1.05rem,4vw,1.25rem);font-weight:700}.hero-actions{display:flex;flex-wrap:wrap;gap:.9rem;margin-top:2rem}.hero-poster{border-radius:var(--radius);overflow:hidden;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.24);box-shadow:0 30px 80px rgba(0,0,0,.24);backdrop-filter:blur(14px);padding:.75rem}.hero-poster img{border-radius:20px;width:100%;max-height:620px;object-fit:cover;object-position:top center}
+.panel{background:rgba(255,255,255,.88);border:1px solid rgba(16,22,47,.08);box-shadow:var(--shadow);border-radius:var(--radius)}.section-title{text-align:center;max-width:900px;margin:0 auto 3.2rem}.section-title p{margin-top:1rem;color:var(--muted);font-weight:600}
+.waow-release{background:radial-gradient(circle at 20% 20%,rgba(21,93,255,.10),transparent 26rem),radial-gradient(circle at 90% 70%,rgba(255,100,51,.12),transparent 30rem),#fff}.release-grid{display:grid;gap:2rem;align-items:center}.release-card{padding:clamp(1.5rem,5vw,3rem)}.release-card p{color:var(--muted);font-weight:600;margin-top:1rem}.comic-stack{display:grid;grid-template-columns:repeat(2,1fr);gap:.8rem}.comic-panel{border-radius:20px;overflow:hidden;box-shadow:0 18px 50px rgba(16,22,47,.12);border:1px solid rgba(16,22,47,.08);background:#fff}.comic-panel img{width:100%;height:360px;object-fit:cover;object-position:top center}
+.gff-section{background:radial-gradient(circle at 18% 18%,rgba(255,42,42,.20),transparent 24rem),radial-gradient(circle at 84% 68%,rgba(255,194,71,.12),transparent 26rem),linear-gradient(180deg,#050101,#160000 52%,#080102);color:#fff;overflow:hidden}.gff-section h2,.gff-section h3,.gff-section .section-title p{color:#fff}.gff-section .eyebrow{color:var(--gold)}.gff-feature{display:grid;gap:2rem;align-items:center}.gff-image{border-radius:var(--radius);overflow:hidden;border:1px solid rgba(255,255,255,.14);box-shadow:0 28px 90px rgba(0,0,0,.45);background:#0a0203}.gff-copy{padding:clamp(1.5rem,5vw,3rem);background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:var(--radius);backdrop-filter:blur(12px)}.gff-copy p{color:rgba(255,255,255,.78);font-weight:600;margin-top:1rem}.villain-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:.9rem;margin-top:2rem}.villain-card{background:rgba(255,18,18,.08);border:1px solid rgba(255,42,42,.32);border-radius:18px;padding:1rem;min-height:96px;display:grid;align-content:end;position:relative;overflow:hidden;box-shadow:inset 0 0 40px rgba(255,0,0,.08)}.villain-card:before{content:"";position:absolute;width:70px;height:70px;border-radius:50%;top:-22px;right:-22px;background:radial-gradient(circle,rgba(255,194,71,.22),transparent 70%)}.villain-card span{color:var(--gold);font-family:Montserrat,sans-serif;font-weight:900;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:.2rem}.villain-card strong{color:#fff;font-family:Montserrat,sans-serif;font-weight:900;text-transform:uppercase;font-size:.9rem}
+.asset-strip{display:grid;gap:1rem;margin-top:2rem}.family-tree-wrap{margin-top:2rem;border-radius:var(--radius);overflow:hidden;border:1px solid rgba(255,255,255,.14);box-shadow:0 28px 90px rgba(0,0,0,.45);background:#090f12}.family-tree-wrap img{width:100%;height:auto}.spotlight-grid{display:grid;gap:1.25rem;align-items:stretch}.spotlight-portrait,.spotlight-info{border-radius:var(--radius);overflow:hidden;background:#fff;border:1px solid rgba(16,22,47,.08);box-shadow:var(--shadow)}.spotlight-portrait img{width:100%;height:100%;object-fit:cover;object-position:top center}.spotlight-info{padding:clamp(1.25rem,4vw,2rem);display:grid;align-content:center}.badge-pair{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;margin-top:1.25rem}.badge-card{border-radius:20px;background:var(--soft);border:1px solid rgba(16,22,47,.08);padding:1rem}.badge-card img{aspect-ratio:1/1;object-fit:contain;margin:0 auto}.badge-card h3{font-size:.95rem;margin-top:.75rem}.tree-section{padding-top:0}.spotlight-dossier{max-width:700px;margin:2rem auto 0;border-radius:var(--radius);overflow:hidden;background:#070101;border:1px solid rgba(255,23,23,.25);box-shadow:0 22px 70px rgba(255,23,23,.12)}.spotlight-dossier img{width:100%;height:auto;display:block}.shun-id-card{display:grid;gap:1rem;grid-template-columns:120px 1fr;align-items:center;margin-bottom:1.25rem;padding:1rem;border-radius:22px;background:linear-gradient(135deg,#070101,#111a31);border:1px solid rgba(255,255,255,.10);color:#fff}.shun-id-card img{width:100%;border-radius:18px}.shun-id-card h3,.shun-id-card p{color:#fff}.shun-id-card p{font-weight:700;color:rgba(255,255,255,.75)}.asset-card{border-radius:22px;overflow:hidden;background:#fff;box-shadow:0 18px 50px rgba(0,0,0,.10);border:1px solid rgba(16,22,47,.08)}.asset-card img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top center}.asset-card div{padding:1rem}.asset-card h3{font-size:1rem}.asset-card p{color:var(--muted);font-weight:600;font-size:.92rem;margin-top:.5rem}
+.stats-grid,.action-grid,.resource-grid{display:grid;gap:1rem}.stat-card,.action-card,.resource-card{padding:1.45rem;background:#fff;border:1px solid rgba(16,22,47,.08);border-radius:22px;box-shadow:0 16px 45px rgba(16,22,47,.07)}.stat-card{text-align:center;overflow:hidden;position:relative}.stat-card:before{content:"";position:absolute;inset:0 0 auto;height:5px;background:var(--gradient)}.stat-number{display:block;font-family:Montserrat,sans-serif;font-weight:900;font-size:clamp(2.2rem,8vw,4rem);line-height:.95;margin-bottom:.65rem;background:var(--gradient);-webkit-background-clip:text;background-clip:text;color:transparent}.stat-card p,.action-card p,.resource-card p{color:var(--muted);font-weight:600;margin-top:.7rem}.icon{width:56px;height:56px;display:grid;place-items:center;border-radius:20px;margin-bottom:1rem;background:linear-gradient(135deg,rgba(21,93,255,.12),rgba(239,63,166,.12));font-size:1.7rem}.action-card,.resource-card{display:flex;flex-direction:column}.card-link{margin-top:auto;padding-top:1rem;font-family:Montserrat,sans-serif;font-weight:900;color:var(--blue);width:fit-content;border-bottom:3px solid rgba(21,93,255,.25)}
+.video-card{max-width:420px;margin:0 auto;background:#fff;border-radius:var(--radius);padding:1rem;box-shadow:var(--shadow);border:1px solid rgba(16,22,47,.08)}.video-frame{position:relative;aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:#0b1024}.video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.cta-band{margin:0 auto clamp(3rem,7vw,5rem);padding:clamp(1.5rem,5vw,3rem);display:grid;gap:1.5rem;align-items:center;color:#fff;background:var(--gradient);border-radius:var(--radius);box-shadow:0 24px 55px rgba(239,63,166,.22);overflow:hidden;position:relative}.cta-band:after{content:"";position:absolute;width:260px;height:260px;right:-90px;top:-120px;border-radius:50%;border:40px solid rgba(255,255,255,.14)}.cta-band h2,.cta-band p{color:#fff;position:relative}footer{padding:2rem 0;border-top:1px solid rgba(16,22,47,.08);background:rgba(255,255,255,.75)}.footer-row{display:grid;gap:1.25rem;align-items:center;text-align:center;color:var(--muted);font-size:.9rem}
+.reveal{opacity:0;transform:translateY(24px);animation:reveal .8s ease forwards}.delay-1{animation-delay:.12s}.delay-2{animation-delay:.24s}.delay-3{animation-delay:.36s}@keyframes reveal{to{opacity:1;transform:translateY(0)}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}}
+@media(min-width:720px){.page{width:min(1180px,calc(100% - 64px))}.stats-grid,.action-grid{grid-template-columns:repeat(3,1fr)}.spotlight-grid{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr)}.resource-grid{grid-template-columns:repeat(4,1fr)}.asset-strip{grid-template-columns:repeat(3,1fr)}.release-grid{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}.cta-band{grid-template-columns:1.2fr .8fr}.footer-row{grid-template-columns:auto 1fr auto;text-align:left}}@media(min-width:980px){.nav-links,.desktop-cta{display:flex}.mobile-menu-btn,.mobile-menu{display:none!important}.brand img{width:92px}.hero-grid{grid-template-columns:minmax(0,1.2fr) minmax(300px,.8fr)}.gff-feature{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}.villain-grid{grid-template-columns:repeat(3,1fr)}}@media(max-width:560px){header{top:52px}.alert-bar{font-size:.64rem}.hero{min-height:88vh;background:linear-gradient(180deg,rgba(8,14,35,.86),rgba(8,14,35,.60) 48%,rgba(8,14,35,.20)),linear-gradient(180deg,rgba(255,255,255,0) 72%,#f8fbff),url('../assets/images/waow/waow-hero-background.png');background-size:cover;background-position:58% center}.hero-actions .btn{width:100%}.comic-panel img{height:300px}.villain-grid{grid-template-columns:1fr}}
+</style>
+<style id="aa-wrap">h1,h2,h3{overflow-wrap:break-word;hyphens:auto}</style>
+</head>
+<body>
+<header aria-label="Main site header">
+  <div class="page nav">
+    <a class="brand" href="../" aria-label="Amplified Aid home"><img src="../assets/images/amplified-aid.png" alt="Amplified Aid" /></a>
+    <button class="mobile-menu-btn" type="button" aria-controls="mobile-menu" aria-expanded="false">Menu</button>
+    <nav class="nav-links" aria-label="Primary navigation">
+      <a href="../about/">About Us</a>
+      <a href="../zero-hunger-zone/">Zero Hunger Zone</a>
+      <a href="../waow/" aria-current="page">WAOW</a>
+      <a href="../articles/">Articles</a>
+    </nav>
+    <nav id="mobile-menu" class="mobile-menu" aria-label="Mobile navigation">
+      <a href="../about/">About Us</a>
+      <a href="../zero-hunger-zone/">Zero Hunger Zone</a>
+      <a href="../waow/" aria-current="page">WAOW</a>
+      <a href="../articles/">Articles</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="page hero-grid">
+      <div class="hero-copy reveal">
+        <h1 id="hero-title">WAOW:<br><span class="gradient-text">WE ARE ONE WORLD</span></h1>
+        <p>What if poverty, conflict, and climate change were a family? WAOW turns the real world causes of famine into unforgettable characters to help people understand the fight for Zero Hunger.</p>
+        <div class="hero-actions"><a class="btn btn-waow" href="https://dashtoon.onelink.me/ifIy/tzqyncxx" target="_blank" rel="noopener">Read Ep.01</a></div>
+      </div>
+      <aside class="hero-poster reveal delay-1" aria-label="WAOW series poster"><img src="../assets/images/waow/waow-series-banner.png" alt="WAOW: We Are One World, The Global Famine Family poster"></aside>
+    </div>
+  </section>
+
+  <section id="waow-release" class="waow-release" aria-labelledby="waow-release-title">
+    <div class="page release-grid">
+      <article class="release-card panel reveal">
+        <p class="eyebrow">Rated E: For Everyone</p>
+        <h2 id="waow-release-title">A Story That Explains Why Hunger Exists</h2>
+        <p>WAOW: We Are One World is a webcomic-style graphic novel that turns complex hunger systems into characters, clues, and choices.</p>
+        <p>Learn about hunger, inequality, disaster, conflict, and the systems that connect them.</p>
+        <div class="hero-actions"><a class="btn btn-primary" href="https://dashtoon.onelink.me/ifIy/tzqyncxx" target="_blank" rel="noopener">Read on Dashtoon</a></div>
+      </article>
+      <div class="comic-stack reveal delay-1" aria-label="WAOW Episode 01 previews">
+        <div class="comic-panel"><img src="../assets/images/waow/waow-01.png" alt="WAOW episode preview panel 1"></div>
+        <div class="comic-panel"><img src="../assets/images/waow/waow-02.png" alt="WAOW episode preview panel 2"></div>
+        <div class="comic-panel"><img src="../assets/images/waow/waow-03.png" alt="WAOW episode preview panel 3"></div>
+        <div class="comic-panel"><img src="../assets/images/waow/waow-04.png" alt="WAOW episode preview panel 4"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="global-famine-family" class="gff-section" aria-labelledby="gff-title">
+    <div class="page">
+      <div class="section-title reveal">
+        <p class="eyebrow">Introducing: The Global Famine Family</p>
+        <h2 id="gff-title">15 Obstacles Blocking Humanity From Zero Hunger.</h2>
+        <p> They have been doing it since the Dawn of Time. Literally. WAOW helps make these intricate problems easier to understand, remember, and fight.</p>
+      </div>
+      <div class="gff-feature">
+        <div class="gff-image reveal delay-1"><img src="../assets/images/waow/global-famine-family-portal.png" alt="The Global Famine Family, personified causes of global hunger"></div>
+        <article class="gff-copy reveal delay-2">
+          <center><p class="eyebrow">Starving The Silent</p></center>
+          <center><h2>These Forces Feed The Crisis:</h2>
+          <p>Each character represents a real driver of hunger: conflict, disaster, inequality, exclusion, poverty, climate, infrastructure failure, economics, politics, agriculture, health, misinformation, education gaps, waste, and overpopulation pressure.</p></center>
+          <div class="villain-grid" aria-label="Global Famine Family villain categories">
+            <div class="villain-card"><span>01</span><strong>Conflict</strong></div><div class="villain-card"><span>02</span><strong>Disaster</strong></div><div class="villain-card"><span>03</span><strong>Inequality</strong></div><div class="villain-card"><span>04</span><strong>Exclusion</strong></div><div class="villain-card"><span>05</span><strong>Poverty</strong></div><div class="villain-card"><span>06</span><strong>Climate</strong></div><div class="villain-card"><span>07</span><strong>Infrastructure</strong></div><div class="villain-card"><span>08</span><strong>Economics</strong></div><div class="villain-card"><span>09</span><strong>Politics</strong></div><div class="villain-card"><span>10</span><strong>Agriculture</strong></div><div class="villain-card"><span>11</span><strong>Misinformation</strong></div><div class="villain-card"><span>12</span><strong>Education</strong></div><div class="villain-card"><span>13</span><strong>Waste</strong></div><div class="villain-card"><span>14</span><strong>Health</strong></div><div class="villain-card"><span>15</span><strong>Overpopulation</strong></div>
+          </div>
+        </article>
+      </div>
+      <div class="section-title reveal delay-2" style="margin-top:3rem;margin-bottom:1.5rem;">
+        <p class="eyebrow">Family Tree Of Hunger</p>
+        <h2>The Causes Of Hunger Aren't Separate Problems.</h2>
+        <p>Each one influences the others, creating chain reactions that drive hunger around the world.</p>
+      </div>
+      <div class="family-tree-wrap reveal delay-3" aria-label="Global Famine Family Tree">
+        <img src="../assets/images/waow/global-famine-family-tree1.png" alt="Global Famine Family Tree showing the connected causes of hunger">
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="dossier-title">
+    <div class="page">
+      <div class="section-title reveal">
+        <p class="eyebrow">- Character Spotlight -</p>
+        <h2 id="dossier-title">Shun:<br>Social Exclusion</h2>
+        <p>One character, several visual clues: her dual form, her villain emblem, and the Barrier Breaker Hero Badge carried by the people and organizations who push back against exclusion and gatekeeping.</p>
+      </div>
+      <div class="spotlight-grid">
+        <figure class="spotlight-portrait reveal delay-1">
+          <img src="../assets/images/waow/dual-shun.png" alt="Shun shown in two forms as the personification of social exclusion">
+        </figure>
+        <article class="spotlight-info reveal delay-2">
+          <div class="shun-id-card">
+            <img src="../assets/images/waow/shun-silhouette.png" alt="Shun silhouette with glowing eyes">
+            <div>
+              <p class="eyebrow">Beware Her Icy Stare</p>
+              <h3>Shun — Exclusion</h3>
+              <p>Not all barriers are visible. Shun grows stronger wherever people are shut out of safety, opportunity, resources, or voice.</p>
+            </div>
+          </div>
+          <p class="eyebrow">Visual Hints</p>
+          <h2>Villain Emblem v.s. Hero Badge</h2>
+          <p>In WAOW, the villain emblems represent each character's destructive influence. Their nemesis badges represent brave historymakers: students, teachers, policy makers, advocates, engineers, doctors, volunteers, and frontline NGOs working against famine and tyranny.</p>
+          <div class="badge-pair">
+            <div class="badge-card"><img src="../assets/images/waow/exclusion-emblem.png" alt="Social Exclusion villain emblem"><center><h3>Exclusion Emblem</h3></center></div>
+            <div class="badge-card"><img src="../assets/images/waow/exclusion-barrier-breaker-badge.png" alt="Barrier Breaker hero badge"><center><h3>Barrier Breaker Badge</h3></center></div>
+          </div>
+        </article>
+      </div>
+      <figure class="spotlight-dossier reveal delay-3" aria-label="Shun character dossier">
+        <img src="../assets/images/waow/shun-bio1.png" alt="Shun Exclusion dossier with hotspots, weakness, nemesis, and NGOs">
+      </figure>
+    </div>
+  </section>
+
+  <section id="actions" aria-labelledby="action-title">
+    <div class="page">
+      <div class="section-title reveal"><p class="eyebrow">- Jump Into The Journey-</p><h2 id="action-title">Read. Stream. Share. Support.</h2><p>Every good story should lead somewhere. Here is a path from unaware to informed, and from informed to action.</p></div>
+      <div class="action-grid">
+        <article class="action-card reveal delay-1"><div class="icon" aria-hidden="true">📖</div><h3>Read WAOW Ep.01</h3><p>Start with the published episode and invite someone else into the story. (Webtoon and Tapas Coming Soon.)</p><a class="card-link" href="https://dashtoon.onelink.me/ifIy/tzqyncxx" target="_blank" rel="noopener">Read on Dashtoon →</a></article>
+        <article class="action-card reveal delay-2"><div class="icon" aria-hidden="true">🎵</div><h3>Stream Amplified Aid</h3><p>Support Our music catalog and help turn plays, playlists, and shares into mission energy.</p><a class="card-link" href="https://open.spotify.com/artist/10VIvZM8SRi7nljw8k5Poo" target="_blank" rel="noopener">Stream Now →</a></article>
+        <article class="action-card reveal delay-3"><div class="icon" aria-hidden="true">🎧</div><h3>Pop A Podcast</h3><p>Each Global Famine Family member has their own episode in our deep-dive podcast series: #EndHunger2030. <strong>Viewer discretion advised:</strong> some content reviews war, famine, disaster, violence, and humanitarian crises.</p><a class="card-link" href="https://open.spotify.com/show/72I2Wbwmgf9NOLPK9ycVat" target="_blank" rel="noopener">Stream On Spotify →</a></article>
+        <article class="action-card reveal delay-3"><div class="icon" aria-hidden="true">📣</div><h3>Share the Signal</h3><p>Post a review of the comic, and invite one person into the Zero Hunger Zone.</p><a class="card-link" href="https://dashtoon.onelink.me/ifIy/tzqyncxx" target="_blank" rel="noopener">Share WAOW →</a></article>
+        <article class="action-card reveal delay-3"><div class="icon" aria-hidden="true">🎼</div><h3>Featured Track</h3><p>Stream the music side of Amplified Aid while you explore the WAOW universe.</p><iframe src="https://embed.tidal.com/tracks/464773726" width="100%" height="120" allow="encrypted-media; fullscreen; clipboard-write https://embed.tidal.com; web-share" sandbox="allow-same-origin allow-scripts allow-forms allow-popups allow-popups-to-escape-sandbox" style="color-scheme: light dark;border:0;margin-top:1rem;border-radius:14px;" title="TIDAL Embed Player"></iframe></article>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="resources-title">
+    <div class="page">
+      <div class="section-title reveal"><p class="eyebrow">- Learn + Support -</p><h2 id="resources-title">Real World Famine Fighters</h2><p>Amplified Aid uses fiction, music, and art to amplify the devoted organizations and nifty tools already in the fight.</p></div>
+      <div class="resource-grid">
+        <article class="resource-card reveal delay-1"><div class="icon" aria-hidden="true">🌾</div><h3>WFP</h3><p>Emergency food assistance and global hunger response.</p><a class="card-link" href="https://www.wfp.org/" target="_blank" rel="noopener">Visit WFP →</a></article>
+        <article class="resource-card reveal delay-1"><div class="icon" aria-hidden="true">📱</div><h3>ShareTheMeal</h3><p>Quick individual giving through the WFP app, available on Apple and Android.</p><a class="card-link" href="https://sharethemeal.org/" target="_blank" rel="noopener">Open App →</a></article>
+        <article class="resource-card reveal delay-2"><div class="icon" aria-hidden="true">🎮</div><h3>Freerice</h3><p>Play trivia and support rice donations through WFP.</p><a class="card-link" href="https://freerice.com/" target="_blank" rel="noopener">Play Freerice →</a></article>
+        <article class="resource-card reveal delay-3"><div class="icon" aria-hidden="true">🥫</div><h3>Local Food Banks</h3><p>Support hunger relief where you live.</p><a class="card-link" href="https://www.feedingamerica.org/find-your-local-foodbank" target="_blank" rel="noopener">Find One →</a></article>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="closing-title"><div class="page"><div class="cta-band reveal"><div><p class="eyebrow" style="color:white;">WAOW is live</p><h2 id="closing-title">Read Now For New Enemies You'll Despise</h2><p>Because there are WAY better people to hate than your neighbor.</p></div><div class="hero-actions"><a class="btn btn-light" href="https://dashtoon.onelink.me/ifIy/tzqyncxx" target="_blank" rel="noopener">Read Ep.01</a></div></div></div></section>
+</main>
+<footer id="contact">
+<div class="page footer-row">
+<a aria-label="Amplified Aid home" class="brand" href="../"><img alt="Amplified Aid logo" src="../assets/images/amplified-aid.png"/></a>
+<nav aria-label="Footer navigation" class="nav-links" style="display:flex;justify-content:center;flex-wrap:wrap;">
+<a href="../about/">About Us</a>
+<a href="../zero-hunger-zone/">Zero Hunger Zone</a>
+<a href="../waow/" aria-current="page">WAOW</a>
+<a href="../articles/">Articles</a>
+<a href="../policies/">Policies</a>
+</nav>
+<p>© 2026 Amplified Aid. All rights reserved.</p>
+</div></footer>
+<script>
+const menuButton = document.querySelector('.mobile-menu-btn');
+const mobileMenu = document.querySelector('#mobile-menu');
+if (menuButton && mobileMenu) {
+  menuButton.addEventListener('click', () => {
+    const isOpen = mobileMenu.classList.toggle('is-open');
+    menuButton.setAttribute('aria-expanded', String(isOpen));
+  });
+  mobileMenu.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      mobileMenu.classList.remove('is-open');
+      menuButton.setAttribute('aria-expanded', 'false');
+    });
+  });
+}
+</script>
+<footer id="ffc-standard-footer" style="clear:both;font-size:14px;line-height:1.6;text-align:center;padding:14px 12px;position:relative;z-index:1"><nav aria-label="Policies" style="margin-bottom:6px"><a href="../terms-of-service/" style="color:inherit;text-decoration:underline;margin:0 .5em">Terms of Service</a><a href="../donation-policy/" style="color:inherit;text-decoration:underline;margin:0 .5em">Donation Policy</a><a href="../vulnerability-disclosure-policy/" style="color:inherit;text-decoration:underline;margin:0 .5em">Vulnerability Disclosure</a><a href="../security-acknowledgements/" style="color:inherit;text-decoration:underline;margin:0 .5em">Security Acknowledgements</a><a href="https://github.com/FreeForCharity/FFC-EX-amplifiedaid.org#manage-this-site" rel="noopener" style="color:inherit;text-decoration:underline;margin:0 .5em">Manage this site</a></nav><p style="margin:0">&copy; 2026 | Supported by <a href="https://freeforcharity.org" style="color:inherit;text-decoration:underline">Free For Charity</a> | <a href="#" id="ffc-cookie-settings" style="color:inherit;text-decoration:underline">Cookie settings</a></p></footer><div id="ffc-cookie-notice" role="dialog" aria-label="Cookie notice" hidden style="position:fixed;left:12px;right:12px;bottom:12px;z-index:2147483000;max-width:640px;margin:0 auto;background:#fff;color:#222;border:1px solid rgba(0,0,0,.2);border-radius:8px;box-shadow:0 4px 18px rgba(0,0,0,.2);padding:14px 16px;font-size:14px;line-height:1.5"><p style="margin:0 0 10px">This site uses cookies it needs to work and, with your consent, cookies that help us understand how visitors use it.</p><button type="button" data-ffc-consent="accept" style="margin-right:8px!important;padding:6px 14px!important;border:0!important;border-radius:4px!important;background:#333!important;color:#fff!important;cursor:pointer;font:inherit;opacity:1!important;visibility:visible!important">Accept</button><button type="button" data-ffc-consent="decline" style="padding:6px 14px!important;border:1px solid #222!important;border-radius:4px!important;background:#fff!important;color:#222!important;cursor:pointer;font:inherit;opacity:1!important;visibility:visible!important">Decline</button></div><script>(function(){var n=document.getElementById("ffc-cookie-notice");if(!n)return;var has=/(?:^|;\s*)cookie-consent=/.test(document.cookie);if(!has)n.hidden=false;function set(a){var p={necessary:true,functional:a,analytics:a,marketing:false};document.cookie="cookie-consent="+encodeURIComponent(JSON.stringify(p))+"; path=/; max-age=31536000; SameSite=Lax"+(location.protocol==="https:"?"; Secure":"");n.hidden=true;}n.addEventListener("click",function(e){var v=e.target&&e.target.getAttribute("data-ffc-consent");if(v)set(v==="accept");});var s=document.getElementById("ffc-cookie-settings");if(s)s.addEventListener("click",function(e){e.preventDefault();n.hidden=false;});})();</script><script id="ffc-brand-match">(function(){var f=document.getElementById("ffc-standard-footer");if(!f||!window.getComputedStyle)return;var g=getComputedStyle;function bg(el){while(el){var c=g(el).backgroundColor;if(c&&c!=="transparent"&&!/rgba\([^)]*,\s*0\)/.test(c))return c;el=el.parentElement;}return "";}var src=document.querySelector("#colophon,#main-footer,.site-footer,#footer,footer:not(#ffc-standard-footer)")||document.body;function down(el){var w=el.getBoundingClientRect().width,k=el.querySelectorAll("*");for(var i=0;i<k.length&&i<60;i++){var c=g(k[i]).backgroundColor;if(c&&c!=="transparent"&&!/rgba\([^)]*,\s*0\)/.test(c)&&k[i].getBoundingClientRect().width>=w*0.9)return {c:c,el:k[i]};}return null;}var s=g(src),own=g(src).backgroundColor,d=(src!==document.body&&(!own||own==="transparent"||/rgba\([^)]*,\s*0\)/.test(own)))?down(src):null;if(d)s=g(d.el);f.style.background=d?d.c:bg(src);f.style.color=s.color;f.style.fontFamily=s.fontFamily;var n=document.getElementById("ffc-cookie-notice");if(n){var b=g(document.body);n.style.fontFamily=b.fontFamily;var a=document.querySelector("main a,#content a,.entry-content a,a");var acc=n.querySelector("[data-ffc-consent=accept]");if(a&&acc){var c=g(a).color,m=/rgba?\((\d+),\s*(\d+),\s*(\d+)/.exec(c);if(m&&(0.2126*m[1]+0.7152*m[2]+0.0722*m[3])<140)acc.style.setProperty("background",c,"important");}}})();</script></body>
+</html>
