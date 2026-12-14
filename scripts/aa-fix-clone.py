@@ -284,6 +284,53 @@ def fix_manifest():
             wr(p, h.replace(prefix(p) + 'site.webmanifest', prefix(p) + 'assets/amplified-aid.webmanifest'))
 
 
+CSP = ("default-src 'self' https: data: blob:; script-src 'self' 'unsafe-inline' https:; "
+       "style-src 'self' 'unsafe-inline' https:; img-src 'self' data: blob: https:; "
+       "font-src 'self' data: https:; frame-src https:; connect-src 'self' https:; "
+       "object-src 'none'; base-uri 'self'; form-action 'self' mailto:")
+
+
+def fix_head_meta():
+    """Heads the FFC post-deploy smoke check expects (CSP, referrer, OG/Twitter, manifest),
+    plus Privacy and Cookie Policy links in the FFC footer strip (the site has both pages)."""
+    for p in pages():
+        h = rd(p)
+        o = h
+        pre = prefix(p)
+        add = []
+        if not re.search(r'<meta[^>]+http-equiv=["\']Content-Security-Policy', h, re.I):
+            add.append(f'<meta http-equiv="Content-Security-Policy" content="{CSP}">')
+        if not re.search(r'<meta[^>]+name=["\']referrer["\']', h, re.I):
+            add.append('<meta name="referrer" content="strict-origin-when-cross-origin">')
+        if not re.search(r'<meta[^>]+name=["\']theme-color["\']', h, re.I):
+            add.append('<meta name="theme-color" content="#ffffff">')
+        t = re.search(r'<title>([^<]*)</title>', h)
+        title = html.escape(html.unescape(t.group(1)), quote=True) if t else 'Amplified Aid'
+        d = re.search(r'<meta[^>]+name=["\']description["\'][^>]+content="([^"]*)"', h, re.I)
+        desc = d.group(1) if d else 'Amplified Aid: music and media that raise awareness to end hunger.'
+        url = 'https://amplifiedaid.org/' + (os.path.dirname(p) + '/' if os.path.dirname(p) else '')
+        if not re.search(r'property=["\']og:title', h):
+            add += [f'<meta property="og:title" content="{title}">',
+                    f'<meta property="og:description" content="{desc}">',
+                    '<meta property="og:type" content="website">',
+                    f'<meta property="og:url" content="{url}">',
+                    '<meta property="og:image" content="https://amplifiedaid.org/assets/images/amplified-aid.png">']
+        if not re.search(r'name=["\']twitter:card', h):
+            add.append('<meta name="twitter:card" content="summary_large_image">')
+        if not re.search(r'<link[^>]+rel=["\']manifest', h):
+            add.append(f'<link rel="manifest" href="{pre}assets/amplified-aid.webmanifest">')
+        if add and '<head>' in h:
+            h = h.replace('<head>', '<head>\n' + '\n'.join(add), 1)
+        m = re.search(r'(<footer id="ffc-standard-footer".*?<nav aria-label="Policies"[^>]*>)', h, re.S)
+        if m and 'privacy-policy/' not in h[m.end():m.end() + 2000]:
+            st = 'style="color:inherit;text-decoration:underline;margin:0 .5em"'
+            links = (f'<a href="{pre}privacy-policy/" {st}>Privacy Policy</a>'
+                     f'<a href="{pre}cookie-policy/" {st}>Cookie Policy</a>')
+            h = h[:m.end()] + links + h[m.end():]
+        if h != o:
+            wr(p, h)
+
+
 if __name__ == '__main__':
     fix_manifest()
     rebuild_articles()
@@ -291,4 +338,5 @@ if __name__ == '__main__':
     fix_phone_menus()
     fix_all()
     fix_copyright_overflow()
+    fix_head_meta()
     print('aa-fix-clone: done')
