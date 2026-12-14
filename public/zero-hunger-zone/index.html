@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="Amplified Aid Zero Hunger Zone: learn about global hunger, explore SDG 2, watch the featured short, and turn small daily actions into hunger-fighting momentum." name="description"/>
+<meta content="#155DFF" name="theme-color"/>
+<title>Zero Hunger Zone | Amplified Aid</title>
+
+
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<style>
+    :root {
+      --blue: #155dff;
+      --blue-2: #0596ff;
+      --purple: #8a35ff;
+      --pink: #ef3fa6;
+      --red: #ff1717;
+      --orange: #ff6433;
+      --gold: #ffc247;
+      --ink: #10162f;
+      --text: #263149;
+      --muted: #627089;
+      --white: #ffffff;
+      --soft: #f8fbff;
+      --shadow: 0 22px 70px rgba(21, 93, 255, 0.12);
+      --radius: 28px;
+      --gradient: linear-gradient(100deg, var(--blue), var(--purple), var(--pink), var(--orange), var(--red));
+      --warm-gradient: linear-gradient(100deg, var(--orange), var(--red), var(--pink), var(--purple));
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Open Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text);
+      background: linear-gradient(180deg, #fff 0%, #f8fbff 42%, #fff 100%);
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    .skip-link {
+      position: absolute;
+      top: -4rem;
+      left: 1rem;
+      background: var(--ink);
+      color: white;
+      padding: .75rem 1rem;
+      border-radius: 999px;
+      z-index: 999;
+    }
+    .skip-link:focus { top: 1rem; }
+
+    .page { width: min(1180px, calc(100% - 32px)); margin: 0 auto; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(18px);
+      background: rgba(255, 255, 255, 0.86);
+      border-bottom: 1px solid rgba(16, 22, 47, .08);
+    }
+
+    .nav {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand img { width: 68px; height: auto; object-fit: contain; }
+
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 1.35rem;
+      font-family: "Montserrat", sans-serif;
+      font-weight: 800;
+      font-size: .76rem;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+    .nav-links a { position: relative; padding: .5rem 0; }
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: .15rem;
+      width: 0;
+      height: 3px;
+      border-radius: 999px;
+      background: var(--gradient);
+      transition: width .25s ease;
+    }
+    .nav-links a:hover::after,
+    .nav-links a:focus-visible::after,
+    .nav-links a[aria-current="page"]::after { width: 100%; }
+
+    .mobile-note {
+      font-family: "Montserrat", sans-serif;
+      font-weight: 900;
+      color: var(--blue);
+      font-size: .78rem;
+      text-transform: uppercase;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: .5rem;
+      min-height: 48px;
+      padding: .85rem 1.15rem;
+      border-radius: 999px;
+      font-family: "Montserrat", sans-serif;
+      font-weight: 900;
+      font-size: .82rem;
+      text-transform: uppercase;
+      letter-spacing: .02em;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn:focus-visible { outline: 4px solid rgba(21, 93, 255, .28); outline-offset: 3px; }
+    .btn-primary { color: white; background: var(--gradient); box-shadow: 0 14px 30px rgba(255, 23, 23, .18); }
+    .btn-blue { color: white; background: var(--blue); box-shadow: 0 14px 30px rgba(21, 93, 255, .18); }
+    .btn-outline { color: var(--blue); background: rgba(255,255,255,.88); border-color: rgba(21,93,255,.45); }
+    .btn-light { background: white; color: var(--red); }
+    .mobile-nav {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: .8rem 1rem;
+      padding: 0 0 .9rem;
+      font-family: "Montserrat", sans-serif;
+      font-weight: 800;
+      font-size: .72rem;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+
+    .mobile-nav a {
+      padding: .35rem .55rem;
+      border-radius: 999px;
+      background: rgba(21, 93, 255, .07);
+    }
+
+    .section-image {
+      width: 100%;
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+      margin: 0 0 2rem;
+    }
+
+    .podcast-embed {
+      width: 100%;
+      margin-top: 1rem;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    section { padding: clamp(4.75rem, 9vw, 8rem) 0; position: relative; }
+
+    .eyebrow {
+      font-family: "Montserrat", sans-serif;
+      font-weight: 900;
+      color: var(--blue);
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      font-size: .78rem;
+      margin: 0 0 .7rem;
+    }
+
+    h1, h2, h3 {
+      font-family: "Montserrat", sans-serif;
+      color: var(--ink);
+      line-height: 1.02;
+      margin: 0;
+    }
+    h1 { font-size: clamp(3.2rem, 12vw, 7rem); font-weight: 900; letter-spacing: -.07em; }
+    h2 { font-size: clamp(2.1rem, 8vw, 4rem); font-weight: 900; letter-spacing: -.055em; }
+    h3 { font-size: 1.22rem; font-weight: 900; letter-spacing: -.03em; }
+    p { margin: 0; font-size: 1rem; line-height: 1.75; }
+    .gradient-text { background: var(--gradient); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+    .hero {
+      padding: 0;
+      min-height: auto;
+      display: block;
+      overflow: hidden;
+      isolation: isolate;
+      background: #061329;
+    }
+
+    .hero-image-wrap {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      background: #061329;
+    }
+
+    .hero-image-wrap::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 170px;
+      background: linear-gradient(180deg, rgba(248,251,255,0), #f8fbff 88%);
+      pointer-events: none;
+    }
+
+    .hero-image {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .hero-kicker {
+      padding: 2rem 0 0;
+      background: #f8fbff;
+    }
+
+    .hero-kicker-card {
+      display: grid;
+      gap: 1.25rem;
+      align-items: center;
+      padding: clamp(1.2rem, 4vw, 2rem);
+      background: rgba(255,255,255,.9);
+      border: 1px solid rgba(16,22,47,.08);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .hero-kicker-card p {
+      color: var(--muted);
+      font-weight: 700;
+      max-width: 760px;
+    }
+
+
+    .hero-grid {
+      display: grid;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .hero-copy {
+      max-width: 820px;
+      color: white;
+    }
+    .hero-copy .eyebrow,
+    .hero-copy h1,
+    .hero-copy p {
+      color: white;
+      text-shadow: 0 16px 42px rgba(0,0,0,.3);
+    }
+    .hero-copy p {
+      margin-top: 1.25rem;
+      max-width: 47rem;
+      font-size: clamp(1.05rem, 4vw, 1.25rem);
+      font-weight: 700;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .9rem;
+      margin-top: 2rem;
+    }
+
+    .video-card {
+      background: rgba(255,255,255,.13);
+      border: 1px solid rgba(255,255,255,.24);
+      box-shadow: 0 30px 80px rgba(0,0,0,.24);
+      backdrop-filter: blur(14px);
+      border-radius: var(--radius);
+      padding: 1rem;
+    }
+
+    .video-frame {
+      position: relative;
+      aspect-ratio: 9 / 16;
+      border-radius: 22px;
+      overflow: hidden;
+      background: #0b1024;
+      max-height: 640px;
+      margin: 0 auto;
+    }
+
+    .video-frame iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .floating-wave {
+      position: absolute;
+      inset: auto -10vw 2rem -10vw;
+      height: 150px;
+      opacity: .45;
+      background:
+        repeating-radial-gradient(ellipse at bottom left, transparent 0 18px, rgba(255,255,255,.20) 19px 20px, transparent 21px 34px),
+        repeating-radial-gradient(ellipse at bottom right, transparent 0 18px, rgba(255,100,51,.18) 19px 20px, transparent 21px 34px);
+      pointer-events: none;
+      animation: wavePulse 7s ease-in-out infinite;
+    }
+
+    .music-note {
+      position: absolute;
+      font-size: 1.9rem;
+      opacity: .72;
+      color: white;
+      filter: drop-shadow(0 10px 22px rgba(0,0,0,.32));
+      animation: drift 7s ease-in-out infinite;
+    }
+    .note-1 { top: 20%; left: 7%; }
+    .note-2 { top: 32%; right: 12%; animation-delay: 1.1s; }
+    .note-3 { bottom: 24%; left: 42%; animation-delay: 2.2s; }
+
+    .panel {
+      background: rgba(255,255,255,.88);
+      border: 1px solid rgba(16,22,47,.08);
+      box-shadow: var(--shadow);
+      border-radius: var(--radius);
+    }
+
+    .section-title {
+      text-align: center;
+      max-width: 880px;
+      margin: 0 auto 3.2rem;
+    }
+    .section-title p {
+      margin-top: 1rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .stats-grid, .region-grid, .hotspot-grid, .action-grid, .resource-grid {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .stat-card,
+    .region-card,
+    .hotspot-card,
+    .action-card,
+    .resource-card {
+      padding: 1.45rem;
+      background: white;
+      border: 1px solid rgba(16,22,47,.08);
+      border-radius: 22px;
+      box-shadow: 0 16px 45px rgba(16,22,47,.07);
+    }
+
+    .stat-card {
+      text-align: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .stat-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 5px;
+      background: var(--gradient);
+    }
+
+    .stat-number {
+      display: block;
+      font-family: "Montserrat", sans-serif;
+      font-weight: 900;
+      font-size: clamp(2.2rem, 8vw, 4rem);
+      line-height: .95;
+      margin-bottom: .65rem;
+      background: var(--gradient);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .stat-card p,
+    .region-card p,
+    .hotspot-card p,
+    .action-card p,
+    .resource-card p {
+      color: var(--muted);
+      font-weight: 600;
+      margin-top: .7rem;
+    }
+
+    .region-card {
+      display: grid;
+      gap: .65rem;
+    }
+
+    .region-top,
+    .hotspot-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: .8rem;
+    }
+
+    .region-name,
+    .hotspot-name {
+      font-family: "Montserrat", sans-serif;
+      font-weight: 900;
+      color: var(--ink);
+    }
+
+    .region-num,
+    .hotspot-num {
+      font-family: "Montserrat", sans-serif;
+      font-weight: 900;
+      color: var(--red);
+    }
+
+    .bar-track {
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(16,22,47,.07);
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--warm-gradient);
+    }
+
+    .hotspots {
+      background:
+        radial-gradient(circle at 12% 20%, rgba(255,23,23,.10), transparent 26rem),
+        radial-gradient(circle at 90% 70%, rgba(21,93,255,.10), transparent 28rem),
+        #ffffff;
+    }
+
+    .hotspot-card {
+      border-left: 6px solid var(--red);
+    }
+
+    .countdown-band {
+      padding: clamp(2rem, 6vw, 4rem);
+      color: white;
+      background: var(--gradient);
+      border-radius: var(--radius);
+      box-shadow: 0 24px 55px rgba(239,63,166,.22);
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .countdown-band h2,
+    .countdown-band p { color: white; }
+
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: .8rem;
+      max-width: 640px;
+      margin: 2rem auto 0;
+    }
+
+    .countdown-item {
+      background: rgba(255,255,255,.16);
+      border: 1px solid rgba(255,255,255,.22);
+      border-radius: 20px;
+      padding: 1rem;
+    }
+
+    .countdown-item strong {
+      display: block;
+      font-family: "Montserrat", sans-serif;
+      font-size: clamp(1.7rem, 6vw, 3rem);
+      line-height: 1;
+    }
+
+    .countdown-item span {
+      display: block;
+      margin-top: .4rem;
+      font-size: .75rem;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      opacity: .82;
+      font-weight: 800;
+    }
+
+    .icon {
+      width: 56px;
+      height: 56px;
+      display: grid;
+      place-items: center;
+      border-radius: 20px;
+      margin-bottom: 1rem;
+      background: linear-gradient(135deg, rgba(21,93,255,.12), rgba(239,63,166,.12));
+      font-size: 1.7rem;
+    }
+
+    .action-card,
+    .resource-card {
+      display: flex;
+      flex-direction: column;
+      min-height: 100%;
+    }
+
+    .card-link {
+      margin-top: auto;
+      padding-top: 1rem;
+      font-family: "Montserrat", sans-serif;
+      font-weight: 900;
+      color: var(--blue);
+      width: fit-content;
+      border-bottom: 3px solid rgba(21,93,255,.25);
+    }
+
+    .music-cta {
+      background:
+        radial-gradient(circle at top right, rgba(255,100,51,.16), transparent 18rem),
+        radial-gradient(circle at bottom left, rgba(21,93,255,.18), transparent 16rem),
+        #fff;
+    }
+
+    .music-grid {
+      display: grid;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .album-card {
+      padding: clamp(1.5rem, 5vw, 3rem);
+    }
+
+    .playlist-card {
+      padding: clamp(1.5rem, 5vw, 2.2rem);
+      background: white;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(16,22,47,.08);
+    }
+
+    .track {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: .9rem 0;
+      border-bottom: 1px solid rgba(16,22,47,.08);
+      font-weight: 800;
+    }
+
+    .track:last-child { border-bottom: 0; }
+
+    .sources {
+      font-size: .86rem;
+      color: var(--muted);
+      max-width: 900px;
+      margin: 2.5rem auto 0;
+      text-align: center;
+    }
+
+    .sources a {
+      color: var(--blue);
+      font-weight: 800;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .cta-band {
+      margin: 0 auto clamp(3rem, 7vw, 5rem);
+      padding: clamp(1.5rem, 5vw, 3rem);
+      display: grid;
+      gap: 1.5rem;
+      align-items: center;
+      color: white;
+      background: var(--gradient);
+      border-radius: var(--radius);
+      box-shadow: 0 24px 55px rgba(239,63,166,.22);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .cta-band::after {
+      content: "";
+      position: absolute;
+      width: 260px;
+      height: 260px;
+      right: -90px;
+      top: -120px;
+      border-radius: 50%;
+      border: 40px solid rgba(255,255,255,.14);
+    }
+
+    .cta-band h2,
+    .cta-band p {
+      color: white;
+      position: relative;
+    }
+
+    footer {
+      padding: 2rem 0;
+      border-top: 1px solid rgba(16,22,47,.08);
+      background: rgba(255,255,255,.75);
+    }
+
+    .footer-row {
+      display: grid;
+      gap: 1.25rem;
+      align-items: center;
+      text-align: center;
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      animation: reveal .8s ease forwards;
+    }
+    .delay-1 { animation-delay: .12s; }
+    .delay-2 { animation-delay: .24s; }
+    .delay-3 { animation-delay: .36s; }
+
+    @keyframes reveal { to { opacity: 1; transform: translateY(0); } }
+    @keyframes drift {
+      0%,100% { transform: translate(0,0) rotate(-8deg); }
+      50% { transform: translate(12px,-18px) rotate(10deg); }
+    }
+    @keyframes wavePulse {
+      0%,100% { opacity: .36; transform: translateY(0); }
+      50% { opacity: .62; transform: translateY(-10px); }
+    }
+
+
+    .focus-section {
+      background:
+        radial-gradient(circle at 12% 18%, rgba(21,93,255,.10), transparent 26rem),
+        radial-gradient(circle at 88% 70%, rgba(255,100,51,.12), transparent 28rem),
+        linear-gradient(180deg, #f8fbff 0%, #ffffff 100%);
+      padding-top: clamp(5rem, 9vw, 7rem);
+    }
+
+    .focus-layout {
+      display: grid;
+      gap: 2rem;
+      align-items: stretch;
+    }
+
+    .focus-main {
+      padding: clamp(1.6rem, 5vw, 3rem);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .focus-main::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 7px;
+      background: var(--gradient);
+    }
+
+    .focus-main h2 {
+      margin-bottom: 1.1rem;
+    }
+
+    .focus-main p {
+      color: var(--muted);
+      font-weight: 600;
+      margin-top: 1rem;
+    }
+
+    .focus-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: .55rem;
+      padding: .55rem .85rem;
+      border-radius: 999px;
+      background: rgba(255,194,71,.18);
+      border: 1px solid rgba(255,194,71,.38);
+      color: #9a6500;
+      font-family: "Montserrat", sans-serif;
+      font-weight: 900;
+      font-size: .78rem;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+      margin-bottom: 1rem;
+    }
+
+    .focus-side {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .focus-card {
+      padding: 1.45rem;
+      background: white;
+      border: 1px solid rgba(16,22,47,.08);
+      border-radius: 22px;
+      box-shadow: 0 16px 45px rgba(16,22,47,.07);
+    }
+
+    .focus-card h3 {
+      display: flex;
+      align-items: center;
+      gap: .65rem;
+      margin-bottom: .65rem;
+    }
+
+    .focus-card p {
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .focus-stat {
+      margin-top: 1.5rem;
+      padding: 1.25rem;
+      border-radius: 22px;
+      background: linear-gradient(135deg, rgba(21,93,255,.08), rgba(239,63,166,.08), rgba(255,100,51,.08));
+      border: 1px solid rgba(21,93,255,.12);
+    }
+
+    .focus-stat strong {
+      display: block;
+      font-family: "Montserrat", sans-serif;
+      font-size: clamp(2rem, 6vw, 3.5rem);
+      line-height: .95;
+      background: var(--gradient);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .focus-stat span {
+      display: block;
+      margin-top: .5rem;
+      color: var(--ink);
+      font-family: "Montserrat", sans-serif;
+      font-weight: 900;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    @media (min-width: 720px) {
+      .page { width: min(1180px, calc(100% - 64px)); }
+      .stats-grid { grid-template-columns: repeat(3, 1fr); }
+      .region-grid { grid-template-columns: repeat(2, 1fr); }
+      .hotspot-grid { grid-template-columns: repeat(2, 1fr); }
+      .action-grid { grid-template-columns: repeat(3, 1fr); }
+      .resource-grid { grid-template-columns: repeat(4, 1fr); }
+      .countdown-grid { grid-template-columns: repeat(4, 1fr); }
+      .music-grid { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); }
+      .focus-layout { grid-template-columns: minmax(0, 1.15fr) minmax(300px, .85fr); }
+      .cta-band { grid-template-columns: 1.2fr .8fr; }
+      .footer-row { grid-template-columns: auto 1fr auto; text-align: left; }
+    }
+
+    @media (min-width: 980px) {
+      .nav-links { display: flex; }
+      .mobile-nav, .mobile-note { display: none; }
+      .brand img { width: 92px; }
+      .hero-grid { grid-template-columns: minmax(0, 1.25fr) minmax(280px, .75fr); }
+      .hero-kicker-card { grid-template-columns: 1fr auto; }
+    }
+
+    @media (max-width: 560px) {
+      .hero-actions .btn { width: 100%; }
+      .video-frame { max-height: 520px; }
+    }
+  </style>
+<link href="../zero-hunger-zone/" rel="canonical"/><style id="aa-wrap">h1,h2,h3{overflow-wrap:break-word;hyphens:auto}</style>
+</head>
+<body>
+<header aria-label="Main site header">
+<div class="page nav">
+<a aria-label="Amplified Aid home" class="brand" href="../">
+<img alt="Amplified Aid" src="../assets/images/amplified-aid.png"/>
+</a>
+<nav aria-label="Primary navigation" class="nav-links">
+<a href="../about/">About Us</a>
+<a aria-current="page" href="../zero-hunger-zone/">Zero Hunger Zone</a>
+<a href="../waow/">WAOW</a>
+<a href="../articles/">Articles</a>
+</nav>
+
+</div>
+<nav aria-label="Mobile primary navigation" class="mobile-nav">
+<a href="../about/">About Us</a>
+<a aria-current="page" href="../zero-hunger-zone/">Zero Hunger Zone</a>
+<a href="../waow/">WAOW</a>
+<a href="../articles/">Articles</a>
+</nav>
+</header>
+<main id="main">
+<section aria-label="Zero Hunger Zone hero" class="hero">
+<div class="hero-image-wrap">
+<img class="hero-image" src="../assets/images/zero-hunger-zone-header.png" alt="Zero Hunger Zone banner with Sustainable Development Goals" />
+</div>
+<div class="hero-kicker">
+<div class="page">
+<div class="hero-kicker-card reveal">
+<div>
+<h1 id="hero-title">Learn. Share. Act.</h1>
+<p>The Zero Hunger Zone is a mission hub for SDG 2: Zero Hunger. Watch, learn, play, stream, share, and turn everyday attention into hunger-fighting action.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="focus-section" id="key-focus" aria-labelledby="focus-title">
+  <div class="page focus-layout">
+    <article class="focus-main panel reveal">
+      <span class="focus-pill">🌍 Our Key Focus</span>
+      <h2 id="focus-title">The 2030 Goal of Zero Hunger</h2>
+      <p>Although they are all important and necessary, the Sustainable Development Goal (SDG) #2 — Zero Hunger — aims to end hunger, achieve food security, improve nutrition, and promote sustainable agriculture by 2030.</p>
+      <p>This ambitious goal acknowledges that food is a fundamental human right and that hunger remains one of the world’s most pressing issues.</p>
+      <div class="focus-stat" aria-label="Global chronic hunger statistic">
+        <strong>735M+</strong>
+        <span>People Still Experience Chronic Hunger.</span>
+      </div>
+    </article>
+
+    <aside class="focus-side" aria-label="Why Zero Hunger matters">
+      <article class="focus-card reveal delay-1">
+        <h3>🔥 Why Zero Hunger Matters</h3>
+        <p>Food insecurity affects not just individuals but entire communities, leading to malnutrition, stunted growth in children, and weakened immune systems.</p>
+      </article>
+      <article class="focus-card reveal delay-2">
+        <h3>⚖️ The Bigger Impact</h3>
+        <p>Hunger fuels economic instability, political conflict, and environmental degradation. Addressing it is crucial to breaking the cycle of poverty and fostering long-term development.</p>
+      </article>
+      <article class="focus-card reveal delay-3">
+        <h3>🤝 Understanding Food Insecurity</h3>
+        <p>Amplified Aid is dedicated to raising awareness and mobilizing resources to combat this crisis, working toward a world where everyone has access to the food they need to thrive.</p>
+      </article>
+    </aside>
+  </div>
+</section>
+
+<section aria-labelledby="reality-title">
+<div class="page">
+<div class="section-title reveal">
+<p class="eyebrow">- The Reality -</p>
+<h2 id="reality-title">Hunger Is Solvable. The Timeline Is Brutal.</h2>
+</div>
+<div class="stats-grid">
+<article class="stat-card reveal delay-1">
+<span class="stat-number">673M</span>
+<h3>Faced Hunger In 2024</h3>
+<p>Global hunger declined slightly, but the world remains off-track for the 2030 target.</p>
+</article>
+<article class="stat-card reveal delay-2">
+<span class="stat-number">2.3B</span>
+<h3>Food Insecure</h3>
+<p>Billions experienced moderate or severe food insecurity, meaning reliable access to food was disrupted.</p>
+</article>
+<article class="stat-card reveal delay-3">
+<span class="stat-number">318M</span>
+<h3>Facing Acute Hunger</h3>
+<p>WFP’s 2026 outlook warns that hundreds of millions face crisis levels of hunger or worse.</p>
+</article>
+</div>
+<p class="sources">Sources: global hunger and food insecurity figures are based on the <a href="https://www.fao.org/publications/home/fao-flagship-publications/the-state-of-food-security-and-nutrition-in-the-world/en" rel="noopener" target="_blank">State of Food Security and Nutrition in the World</a>; acute hunger framing is based on WFP’s <a href="https://www.wfp.org/global-hunger-crisis" rel="noopener" target="_blank">Global Hunger Crisis overview</a>.</p>
+</div>
+</section>
+<section aria-labelledby="progress-title" class="hotspots">
+<div class="page">
+<div class="section-title reveal">
+<p class="eyebrow">- Progress + Pressure Points -</p>
+<h2 id="progress-title">The Map Tells The Story.</h2>
+<p>Different regions face different drivers: conflict, drought, displacement, inflation, climate shocks, and broken food systems.</p>
+</div>
+<img class="section-image" src="../assets/images/map-tells-the-story.png" alt="The Map Tells The Story" />
+<div class="region-grid">
+<article class="region-card reveal delay-1">
+<div class="region-top"><span class="region-name">Africa (A)</span><span class="region-num">307M</span></div>
+<div class="bar-track"><div class="bar-fill" style="width:92%"></div></div>
+<p>Highest regional hunger burden and severe climate-conflict overlap.</p>
+</article>
+<article class="region-card reveal delay-1">
+<div class="region-top"><span class="region-name">South Asia (B)</span><span class="region-num">327M</span></div>
+<div class="bar-track"><div class="bar-fill" style="width:96%"></div></div>
+<p>Improving in some areas, but still a massive population-level challenge.</p>
+</article>
+<article class="region-card reveal delay-2">
+<div class="region-top"><span class="region-name">Western Asia (C)</span><span class="region-num">39M</span></div>
+<div class="bar-track"><div class="bar-fill" style="width:38%"></div></div>
+<p>Conflict and economic shocks keep hunger risk high.</p>
+</article>
+<article class="region-card reveal delay-2">
+<div class="region-top"><span class="region-name">Latin America + Caribbean (D)</span><span class="region-num">33M</span></div>
+<div class="bar-track"><div class="bar-fill" style="width:34%"></div></div>
+<p>Progress is fragile after pandemic-era setbacks.</p>
+</article>
+</div>
+</div>
+
+</section>
+<section aria-labelledby="hotspot-title">
+<div class="page">
+<div class="section-title reveal">
+<p class="eyebrow">- Current Hotspots -</p>
+<h2 id="hotspot-title">Where Attention Must Not Fade.</h2>
+<p>FAO and WFP warned that acute food insecurity is deepening across 16 hunger hotspots from late 2025 into 2026, with conflict, weather extremes, economic shocks, and funding gaps driving the crisis.</p>
+</div>
+<img class="section-image" src="../assets/images/areas-to-focus-on.png" alt="Areas To Focus On" />
+
+<div class="hotspot-grid">
+<article class="hotspot-card reveal delay-1">
+<div class="hotspot-row"><span class="hotspot-name">Sudan</span><span class="hotspot-num">High risk</span></div>
+<p>Famine-risk areas and mass displacement make Sudan one of the most urgent hunger emergencies.</p>
+</article>
+<article class="hotspot-card reveal delay-1">
+<div class="hotspot-row"><span class="hotspot-name">Gaza</span><span class="hotspot-num">High risk</span></div>
+<p>Access constraints, displacement, and destroyed food systems continue to create catastrophic risk.</p>
+</article>
+<article class="hotspot-card reveal delay-2">
+<div class="hotspot-row"><span class="hotspot-name">Yemen</span><span class="hotspot-num">16.7M</span></div>
+<p>Conflict and economic collapse keep millions in severe food insecurity.</p>
+</article>
+<article class="hotspot-card reveal delay-2">
+<div class="hotspot-row"><span class="hotspot-name">DR Congo</span><span class="hotspot-num">25.6M</span></div>
+<p>Conflict, displacement, and weak infrastructure drive one of the world’s largest food crises.</p>
+</article>
+<article class="hotspot-card reveal delay-3">
+<div class="hotspot-row"><span class="hotspot-name">Afghanistan</span><span class="hotspot-num">15.8M</span></div>
+<p>Economic stress, climate shocks, and limited humanitarian funding keep families under pressure.</p>
+</article>
+<article class="hotspot-card reveal delay-3">
+<div class="hotspot-row"><span class="hotspot-name">Ethiopia</span><span class="hotspot-num">22M</span></div>
+<p>Drought, conflict impacts, and food-price pressure continue to threaten household food security.</p>
+</article>
+</div>
+</div>
+</section>
+<section aria-labelledby="countdown-title">
+<div class="page">
+<div class="countdown-band reveal">
+<p class="eyebrow" style="color:white;">Agenda 2030 For Equality</p>
+<h2 id="countdown-title">The SDG Deadline Is Not Abstract, Or That Far Away.</h2>
+<p>Zero Hunger is Goal 2 of the Sustainable Development Goals. The next few years are the fight window.</p>
+<div aria-label="Static countdown blocks" class="countdown-grid">
+<div class="countdown-item"><strong>2026</strong><span>Now</span></div>
+<div class="countdown-item"><strong>2030</strong><span>Deadline</span></div>
+<div class="countdown-item"><strong>SDG 2</strong><span>Zero Hunger</span></div>
+<div class="countdown-item"><strong>Action</strong><span>Daily</span></div>
+</div>
+</div>
+</div>
+</section>
+<section aria-labelledby="action-title" id="actions">
+<div class="page">
+<div class="section-title reveal">
+<p class="eyebrow">- Support With Games + Micro-Actions -</p>
+<h2 id="action-title">Make Hunger Action Part Of Everyday Life.</h2>
+<p>Small actions will not solve hunger alone, but they build habit, awareness, and momentum. That matters.</p>
+</div>
+<div class="action-grid">
+<article class="action-card reveal delay-1">
+<div aria-hidden="true" class="icon">🎮</div>
+<h3>Freerice</h3>
+<p>Play trivia through the UN WFP-powered platform and turn correct answers into rice donations.</p>
+<a class="card-link" href="https://freerice.com/" rel="noopener" target="_blank">Play Freerice →</a>
+</article>
+<article class="action-card reveal delay-1">
+<div aria-hidden="true" class="icon">🏃</div>
+<h3>Charity Miles</h3>
+<p>Track walks, runs, and bike rides while sponsors help convert movement into donations.</p>
+<a class="card-link" href="https://charitymiles.org/" rel="noopener" target="_blank">Start Moving →</a>
+</article>
+<article class="action-card reveal delay-2">
+<div aria-hidden="true" class="icon">🧠</div>
+<h3>BeanBeanBean</h3>
+<p>Use quick quiz-style play to support hunger relief through ad-backed giving mechanics.</p>
+<a class="card-link" href="https://beanbeanbean.com/" rel="noopener" target="_blank">Take a Quiz →</a>
+</article>
+<article class="action-card reveal delay-2">
+<div aria-hidden="true" class="icon">🖱️</div>
+<h3>GreaterGood</h3>
+<p>Click-to-give tools make it easy to add a hunger-fighting ritual to your daily browser routine.</p>
+<a class="card-link" href="https://greatergood.com/" rel="noopener" target="_blank">Click Daily →</a>
+</article>
+<article class="action-card reveal delay-3">
+<div aria-hidden="true" class="icon">🎤</div>
+<h3>#EndHunger2030 Podcast</h3>
+<p>Amplified Aid presents a Deep-Dive podcast series exploring global hunger, food security, and the people fighting to end it. Co-hosted by Gemini with empathy and insights, it’s designed to educate and mobilize listeners worldwide.</p>
+<div class="podcast-embed">
+<iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/episode/4gGazVjs3J1OFLagKzEg8B?utm_source=generator&amp;si=48ac438508fc4a30" width="100%" height="152" frameborder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+</div>
+<a class="card-link" href="https://open.spotify.com/show/72I2Wbwmgf9NOLPK9ycVat?si=c5b951bd29cf4309" rel="noopener" target="_blank">Stream The Show →</a>
+</article>
+</div>
+</div>
+</section>
+<section aria-labelledby="resources-title" id="resources">
+<div class="page">
+<div class="section-title reveal">
+<p class="eyebrow">- Resources + Initiatives -</p>
+<h2 id="resources-title">Learn From The People Already In The Fight.</h2>
+<p>Amplified Aid can help amplify the mission, but hunger relief depends on trusted organizations, data, policy, local systems, and sustained public pressure.</p>
+</div>
+<div class="resource-grid">
+<article class="resource-card reveal delay-1">
+<div aria-hidden="true" class="icon">🌾</div>
+<h3>WFP</h3>
+<p>Emergency food assistance, hunger response, and global crisis operations.</p>
+<a class="card-link" href="https://www.wfp.org/" rel="noopener" target="_blank">Visit WFP →</a>
+</article>
+<article class="resource-card reveal delay-1">
+<div aria-hidden="true" class="icon">📊</div>
+<h3>FAO</h3>
+<p>Food systems, agriculture policy, hunger data, and sustainable development work.</p>
+<a class="card-link" href="https://www.fao.org/" rel="noopener" target="_blank">Visit FAO →</a>
+</article>
+<article class="resource-card reveal delay-2">
+<div aria-hidden="true" class="icon">🥫</div>
+<h3>Feeding America</h3>
+<p>U.S. hunger relief network and food-bank support infrastructure.</p>
+<a class="card-link" href="https://www.feedingamerica.org/" rel="noopener" target="_blank">Learn More →</a>
+</article>
+<article class="resource-card reveal delay-2">
+<div aria-hidden="true" class="icon">📱</div>
+<h3>ShareTheMeal</h3>
+<p>WFP app for quick individual giving to food assistance campaigns.</p>
+<a class="card-link" href="https://sharethemeal.org/" rel="noopener" target="_blank">Open App →</a>
+</article>
+</div>
+</div>
+</section>
+<section aria-labelledby="closing-title">
+<div class="page">
+<div class="cta-band reveal">
+<div>
+<p class="eyebrow" style="color:white;">Enter the Zone</p>
+<h2 id="closing-title">Ready To Turn Attention Into Aid?</h2>
+<p>Read the articles, stream the music, share the mission, and help keep Zero Hunger in the public conversation.</p>
+</div>
+<div class="hero-actions">
+<a class="btn btn-light" href="https://open.spotify.com/artist/10VIvZM8SRi7nljw8k5Poo" rel="noopener" target="_blank">Listen &amp; Support Amplified Aid on Spotify</a>
+</div>
+</div>
+</div>
+</section>
+</main>
+<footer>
+<div class="page footer-row">
+<a aria-label="Amplified Aid home" class="brand" href="../">
+<img src="../assets/images/amplified-aid.png" alt="Amplified Aid"/>
+</a>
+<nav aria-label="Footer navigation" class="nav-links" style="display:flex;justify-content:center;flex-wrap:wrap;">
+<a href="../about/">About Us</a>
+<a href="../zero-hunger-zone/">Zero Hunger Zone</a>
+<a href="../waow/">WAOW</a>
+<a href="../articles/">Articles</a>
+ <a href="../policies/">Policies</a>
+      </nav>
+<p>© 2026 Amplified Aid. All rights reserved.</p>
+</div>
+</footer>
+<footer id="ffc-standard-footer" style="clear:both;font-size:14px;line-height:1.6;text-align:center;padding:14px 12px;position:relative;z-index:1"><nav aria-label="Policies" style="margin-bottom:6px"><a href="../terms-of-service/" style="color:inherit;text-decoration:underline;margin:0 .5em">Terms of Service</a><a href="../donation-policy/" style="color:inherit;text-decoration:underline;margin:0 .5em">Donation Policy</a><a href="../vulnerability-disclosure-policy/" style="color:inherit;text-decoration:underline;margin:0 .5em">Vulnerability Disclosure</a><a href="../security-acknowledgements/" style="color:inherit;text-decoration:underline;margin:0 .5em">Security Acknowledgements</a><a href="https://github.com/FreeForCharity/FFC-EX-amplifiedaid.org#manage-this-site" rel="noopener" style="color:inherit;text-decoration:underline;margin:0 .5em">Manage this site</a></nav><p style="margin:0">&copy; 2026 | Supported by <a href="https://freeforcharity.org" style="color:inherit;text-decoration:underline">Free For Charity</a> | <a href="#" id="ffc-cookie-settings" style="color:inherit;text-decoration:underline">Cookie settings</a></p></footer><div id="ffc-cookie-notice" role="dialog" aria-label="Cookie notice" hidden style="position:fixed;left:12px;right:12px;bottom:12px;z-index:2147483000;max-width:640px;margin:0 auto;background:#fff;color:#222;border:1px solid rgba(0,0,0,.2);border-radius:8px;box-shadow:0 4px 18px rgba(0,0,0,.2);padding:14px 16px;font-size:14px;line-height:1.5"><p style="margin:0 0 10px">This site uses cookies it needs to work and, with your consent, cookies that help us understand how visitors use it.</p><button type="button" data-ffc-consent="accept" style="margin-right:8px!important;padding:6px 14px!important;border:0!important;border-radius:4px!important;background:#333!important;color:#fff!important;cursor:pointer;font:inherit;opacity:1!important;visibility:visible!important">Accept</button><button type="button" data-ffc-consent="decline" style="padding:6px 14px!important;border:1px solid #222!important;border-radius:4px!important;background:#fff!important;color:#222!important;cursor:pointer;font:inherit;opacity:1!important;visibility:visible!important">Decline</button></div><script>(function(){var n=document.getElementById("ffc-cookie-notice");if(!n)return;var has=/(?:^|;\s*)cookie-consent=/.test(document.cookie);if(!has)n.hidden=false;function set(a){var p={necessary:true,functional:a,analytics:a,marketing:false};document.cookie="cookie-consent="+encodeURIComponent(JSON.stringify(p))+"; path=/; max-age=31536000; SameSite=Lax"+(location.protocol==="https:"?"; Secure":"");n.hidden=true;}n.addEventListener("click",function(e){var v=e.target&&e.target.getAttribute("data-ffc-consent");if(v)set(v==="accept");});var s=document.getElementById("ffc-cookie-settings");if(s)s.addEventListener("click",function(e){e.preventDefault();n.hidden=false;});})();</script><script id="ffc-brand-match">(function(){var f=document.getElementById("ffc-standard-footer");if(!f||!window.getComputedStyle)return;var g=getComputedStyle;function bg(el){while(el){var c=g(el).backgroundColor;if(c&&c!=="transparent"&&!/rgba\([^)]*,\s*0\)/.test(c))return c;el=el.parentElement;}return "";}var src=document.querySelector("#colophon,#main-footer,.site-footer,#footer,footer:not(#ffc-standard-footer)")||document.body;function down(el){var w=el.getBoundingClientRect().width,k=el.querySelectorAll("*");for(var i=0;i<k.length&&i<60;i++){var c=g(k[i]).backgroundColor;if(c&&c!=="transparent"&&!/rgba\([^)]*,\s*0\)/.test(c)&&k[i].getBoundingClientRect().width>=w*0.9)return {c:c,el:k[i]};}return null;}var s=g(src),own=g(src).backgroundColor,d=(src!==document.body&&(!own||own==="transparent"||/rgba\([^)]*,\s*0\)/.test(own)))?down(src):null;if(d)s=g(d.el);f.style.background=d?d.c:bg(src);f.style.color=s.color;f.style.fontFamily=s.fontFamily;var n=document.getElementById("ffc-cookie-notice");if(n){var b=g(document.body);n.style.fontFamily=b.fontFamily;var a=document.querySelector("main a,#content a,.entry-content a,a");var acc=n.querySelector("[data-ffc-consent=accept]");if(a&&acc){var c=g(a).color,m=/rgba?\((\d+),\s*(\d+),\s*(\d+)/.exec(c);if(m&&(0.2126*m[1]+0.7152*m[2]+0.0722*m[3])<140)acc.style.setProperty("background",c,"important");}}})();</script></body>
+</html>

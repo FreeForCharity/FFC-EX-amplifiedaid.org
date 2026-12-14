@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Read Amplified Aid's article, Tackling Food Insecurity: A Global Challenge." />
+  <meta name="theme-color" content="#155DFF" />
+  <title>Tackling Food Insecurity: A Global Challenge | Amplified Aid</title>
+
+  <link rel="apple-touch-icon" sizes="180x180" href="../../apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../../favicon-16x16.png">
+  <link rel="icon" href="../../favicon.ico">
+  <link rel="manifest" href="../../assets/amplified-aid.webmanifest">
+
+  
+  
+  <link rel="stylesheet" href="../../assets/fonts/fonts.css">
+  <link rel="stylesheet" href="../../includes/header.css">
+
+  <style>
+    :root{
+      --blue:#155dff;
+      --blue-2:#0596ff;
+      --purple:#8a35ff;
+      --pink:#ef3fa6;
+      --red:#ff1717;
+      --orange:#ff6433;
+      --ink:#10162f;
+      --text:#263149;
+      --muted:#627089;
+      --line:rgba(16,22,47,.09);
+      --white:#fff;
+      --soft:#f8fbff;
+      --radius:28px;
+      --shadow:0 22px 70px rgba(21,93,255,.12);
+      --gradient:linear-gradient(100deg,var(--blue),var(--purple),var(--pink),var(--orange),var(--red));
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:"Open Sans",system-ui,sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(circle at top right, rgba(239,63,166,.07), transparent 28%),
+        linear-gradient(180deg,#fff 0%,#f8fbff 42%,#fff 100%);
+    }
+
+    a{text-decoration:none;color:inherit}
+    img{display:block;max-width:100%}
+
+    .page{
+      width:min(1180px,calc(100% - 32px));
+      margin:0 auto;
+    }
+
+    .article-hero{
+      padding:clamp(4.5rem,9vw,7rem) 0 2rem;
+    }
+
+    .article-hero__inner{
+      display:grid;
+      gap:1.5rem;
+      align-items:start;
+    }
+
+    .eyebrow{
+      margin:0 0 .85rem;
+      font-family:Montserrat,sans-serif;
+      font-weight:900;
+      font-size:.78rem;
+      letter-spacing:.08em;
+      text-transform:uppercase;
+      color:var(--blue);
+    }
+
+    h1,h2,h3{
+      margin:0;
+      font-family:Montserrat,sans-serif;
+      color:var(--ink);
+      line-height:1.05;
+    }
+
+    h1{
+      font-size:clamp(2.35rem,7vw,5rem);
+      font-weight:900;
+      letter-spacing:-.06em;
+      max-width:11ch;
+    }
+
+    .hero-dek{
+      max-width:62ch;
+      font-size:1.08rem;
+      line-height:1.8;
+      color:var(--muted);
+      font-weight:600;
+    }
+
+    .hero-stat-grid{
+      display:grid;
+      grid-template-columns:repeat(3,minmax(0,1fr));
+      gap:.8rem;
+      margin-top:1.4rem;
+      max-width:760px;
+    }
+
+    .hero-stat{
+      padding:1rem;
+      border-radius:20px;
+      background:rgba(255,255,255,.9);
+      border:1px solid var(--line);
+      box-shadow:0 18px 50px rgba(16,22,47,.08);
+    }
+
+    .hero-stat strong{
+      display:block;
+      font-family:Montserrat,sans-serif;
+      font-size:1.2rem;
+      color:var(--ink);
+      margin-bottom:.25rem;
+    }
+
+    .hero-stat span{
+      color:var(--muted);
+      font-size:.88rem;
+      line-height:1.5;
+      font-weight:700;
+    }
+
+    .article-shell{
+      padding:1rem 0 clamp(4rem,8vw,6rem);
+    }
+
+    .article-layout{
+      display:grid;
+      gap:1.5rem;
+    }
+
+    .article-main{
+      background:rgba(255,255,255,.94);
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      padding:clamp(1.25rem,3vw,2.5rem);
+    }
+
+    .lead{
+      font-size:1.08rem;
+      line-height:1.85;
+      color:var(--text);
+      margin:0 0 1.3rem;
+    }
+
+    .article-main h2{
+      font-size:clamp(1.45rem,3vw,2.15rem);
+      letter-spacing:-.03em;
+      margin:2rem 0 .8rem;
+    }
+
+    .article-main h3{
+      font-size:1.02rem;
+      letter-spacing:-.01em;
+      margin:1.4rem 0 .55rem;
+    }
+
+    .article-main p{
+      margin:0 0 1rem;
+      font-size:1rem;
+      line-height:1.9;
+      color:var(--text);
+      max-width:72ch;
+    }
+
+    .article-main ul,
+    .article-main ol{
+      margin:.7rem 0 1.2rem 1.15rem;
+      padding:0;
+    }
+
+    .article-main li{
+      margin:.5rem 0;
+      line-height:1.8;
+      max-width:70ch;
+    }
+
+    .data-box{
+      margin:1.3rem 0 1.5rem;
+      padding:1.1rem 1.1rem 1.2rem;
+      border-radius:22px;
+      background:linear-gradient(135deg,rgba(21,93,255,.08),rgba(5,150,255,.06));
+      border:1px solid rgba(21,93,255,.12);
+    }
+
+    .data-box ul{
+      margin:.8rem 0 0 1rem;
+    }
+
+    .cause-grid,
+    .ngo-grid{
+      display:grid;
+      gap:.9rem;
+      margin:1rem 0 1.5rem;
+    }
+
+    .cause-card,
+    .ngo-card{
+      padding:1rem 1rem 1rem 1.1rem;
+      background:linear-gradient(180deg,rgba(255,255,255,.92),rgba(248,251,255,.98));
+      border:1px solid rgba(16,22,47,.08);
+      border-radius:18px;
+    }
+
+    .cause-card strong,
+    .ngo-card strong{
+      display:block;
+      margin-bottom:.3rem;
+      font-family:Montserrat,sans-serif;
+      font-size:.96rem;
+      color:var(--ink);
+    }
+
+    .callout{
+      margin:1.5rem 0;
+      padding:1.15rem 1.2rem;
+      border-left:5px solid var(--pink);
+      background:rgba(239,63,166,.06);
+      border-radius:0 20px 20px 0;
+    }
+
+    .callout p{
+      margin:0;
+      font-size:1.02rem;
+      font-weight:700;
+      color:var(--ink);
+    }
+
+    .article-sidebar{
+      display:grid;
+      gap:1rem;
+      align-content:start;
+    }
+
+    .sidebar-card{
+      background:rgba(255,255,255,.92);
+      border:1px solid var(--line);
+      border-radius:22px;
+      box-shadow:0 18px 50px rgba(16,22,47,.08);
+      padding:1.2rem;
+    }
+
+    .sidebar-card h3{
+      font-size:1rem;
+      letter-spacing:-.02em;
+      margin-bottom:.65rem;
+    }
+
+    .sidebar-card p{
+      margin:0;
+      color:var(--muted);
+      line-height:1.75;
+      font-size:.95rem;
+    }
+
+    .tag-list{
+      display:flex;
+      flex-wrap:wrap;
+      gap:.55rem;
+      margin-top:.9rem;
+    }
+
+    .tag{
+      display:inline-flex;
+      align-items:center;
+      min-height:36px;
+      padding:.55rem .8rem;
+      border-radius:999px;
+      font-size:.75rem;
+      font-family:Montserrat,sans-serif;
+      font-weight:800;
+      text-transform:uppercase;
+      letter-spacing:.04em;
+      background:rgba(21,93,255,.08);
+      color:var(--blue);
+    }
+
+    .article-actions{
+      display:flex;
+      flex-wrap:wrap;
+      gap:.85rem;
+      margin-top:1.6rem;
+    }
+
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      min-height:48px;
+      padding:.9rem 1.15rem;
+      border-radius:999px;
+      font-family:Montserrat,sans-serif;
+      font-weight:900;
+      font-size:.82rem;
+      text-transform:uppercase;
+      letter-spacing:.02em;
+      border:2px solid transparent;
+      transition:transform .2s, box-shadow .2s;
+    }
+
+    .btn:hover{transform:translateY(-2px)}
+    .btn-primary{
+      color:#fff;
+      background:var(--gradient);
+      box-shadow:0 14px 30px rgba(255,23,23,.18);
+    }
+    .btn-outline{
+      color:var(--blue);
+      background:rgba(255,255,255,.96);
+      border-color:rgba(21,93,255,.25);
+    }
+
+    footer{
+      padding:2rem 0;
+      border-top:1px solid rgba(16,22,47,.08);
+      background:rgba(255,255,255,.75);
+    }
+
+    .footer-row{
+      display:grid;
+      gap:1.25rem;
+      align-items:center;
+      text-align:center;
+      color:var(--muted);
+      font-size:.9rem;
+    }
+
+    .footer-nav{
+      display:flex;
+      justify-content:center;
+      flex-wrap:wrap;
+      gap:1rem;
+      font-family:Montserrat,sans-serif;
+      font-weight:800;
+      font-size:.76rem;
+      text-transform:uppercase;
+      color:var(--blue-2);
+    }
+
+    .brand img{
+      width:68px;
+      height:auto;
+      object-fit:contain;
+      margin-inline:auto;
+    }
+
+    @media (min-width:900px){
+      .page{width:min(1180px,calc(100% - 64px))}
+      .article-hero__inner{
+        grid-template-columns:minmax(0,1fr);
+      }
+      .article-layout{
+        grid-template-columns:minmax(0,1fr) 300px;
+      }
+      .cause-grid{
+        grid-template-columns:repeat(2,minmax(0,1fr));
+      }
+      .ngo-grid{
+        grid-template-columns:repeat(2,minmax(0,1fr));
+      }
+      .footer-row{
+        grid-template-columns:auto 1fr auto;
+        text-align:left;
+      }
+      .brand img{
+        margin-inline:0;
+      }
+    }
+
+    @media (max-width:700px){
+      .hero-stat-grid{
+        grid-template-columns:1fr;
+      }
+    }
+  </style>
+<style id="aa-wrap">h1,h2,h3{overflow-wrap:break-word;hyphens:auto}</style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+<header aria-label="Main site header" class="site-header">
+  <div class="page nav">
+    <a aria-label="Amplified Aid home" class="brand" href="../../">
+      <img alt="Amplified Aid" src="../../assets/images/amplified-aid.png"/>
+    </a>
+
+    <nav aria-label="Primary navigation" class="desktop-nav">
+      <a href="../../about/">About Us</a>
+      <a href="../../zero-hunger-zone/">Zero Hunger Zone</a>
+      <a href="../../waow/">WAOW</a>
+      <a href="../../articles/">Articles</a>
+    </nav>
+
+    <button
+      class="menu-toggle"
+      type="button"
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+      aria-label="Open menu"
+    >
+      MENU
+    </button>
+  </div>
+
+  <nav id="mobile-menu" class="mobile-menu" aria-label="Mobile primary navigation" hidden>
+    <div class="page mobile-menu-inner">
+      <a href="../../about/">About Us</a>
+      <a href="../../zero-hunger-zone/">Zero Hunger Zone</a>
+      <a href="../../waow/">WAOW</a>
+      <a href="../../articles/">Articles</a>
+    </div>
+  </nav>
+</header>
+  <main id="main">
+    <section class="article-hero">
+      <div class="page article-hero__inner">
+        <div>
+          <p class="eyebrow">Amplified Aid Articles</p>
+          <h1>Tackling Food Insecurity: A Global Challenge</h1>
+          <p class="hero-dek">
+            A wide-angle look at hunger’s scale, the systems that sustain it, and the kinds of partnerships and innovation needed to build a more food-secure world.
+          </p>
+
+          <div class="hero-stat-grid">
+            <div class="hero-stat">
+              <strong>733M</strong>
+              <span>People experiencing hunger daily.</span>
+            </div>
+            <div class="hero-stat">
+              <strong>1 in 11</strong>
+              <span>People affected by hunger worldwide.</span>
+            </div>
+            <div class="hero-stat">
+              <strong>2.4B</strong>
+              <span>People lacking consistent access to nutritious food.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="article-shell">
+      <div class="page article-layout">
+        <article class="article-main">
+          <p class="lead">
+            Food insecurity, defined as the lack of consistent access to sufficient and nutritious food for an active, healthy life, remains one of the world’s most persistent challenges. Even though the planet produces enough food overall, hundreds of millions of people still face hunger every day.
+          </p>
+
+          <h2>Scope of the Problem</h2>
+          <p>
+            The scale of hunger and malnutrition remains alarming across regions and populations.
+          </p>
+
+          <div class="data-box">
+            <ul>
+              <li><strong>Global hunger:</strong> Over 9% of the world’s population faced hunger in 2023.</li>
+              <li><strong>Regional disparities:</strong> Africa carries a severe burden, with roughly 1 in 5 people experiencing hunger daily.</li>
+              <li><strong>Nutritional insecurity:</strong> About 2.4 billion people lacked consistent access to nutritious, safe, and sufficient food in 2022.</li>
+            </ul>
+          </div>
+
+          <h2>Contributing Factors</h2>
+          <p>
+            Food insecurity does not come from one single cause. It grows out of overlapping economic, social, environmental, and political pressures.
+          </p>
+
+          <div class="cause-grid">
+            <div class="cause-card">
+              <strong>Poverty</strong>
+              <span>Lack of income sharply limits access to nutritious food, healthcare, and opportunity.</span>
+            </div>
+            <div class="cause-card">
+              <strong>Conflict and displacement</strong>
+              <span>Wars, crises, and disasters disrupt agriculture, uproot communities, and weaken supply chains.</span>
+            </div>
+            <div class="cause-card">
+              <strong>Climate change</strong>
+              <span>Droughts, floods, and extreme weather damage crops and destabilize food systems.</span>
+            </div>
+            <div class="cause-card">
+              <strong>Economic shocks</strong>
+              <span>Inflation, recessions, and food price volatility hit vulnerable households hardest.</span>
+            </div>
+            <div class="cause-card">
+              <strong>Gender inequality</strong>
+              <span>Women often face barriers to land, capital, and decision-making despite their central role in food systems.</span>
+            </div>
+            <div class="cause-card">
+              <strong>Governance and infrastructure</strong>
+              <span>Weak institutions, corruption, storage gaps, and poor transport all undermine distribution.</span>
+            </div>
+            <div class="cause-card">
+              <strong>Health challenges</strong>
+              <span>Illness and malnutrition reduce resilience, labor capacity, and long-term stability.</span>
+            </div>
+            <div class="cause-card">
+              <strong>Social exclusion</strong>
+              <span>Marginalized groups may face discrimination that limits their access to food and resources.</span>
+            </div>
+          </div>
+
+          <h2>Existing Efforts</h2>
+          <p>
+            Governments, NGOs, and international organizations are already engaged in hunger relief and food security work through direct aid, long-term agricultural support, school meals, policy reform, and community-led solutions.
+          </p>
+          <p>
+            These efforts matter, but the continued scale of the crisis shows that current approaches still need stronger coordination, adaptation, and creativity.
+          </p>
+
+          <h2>NGOs by Cause</h2>
+          <p>
+            Different parts of the hunger crisis call for different types of organizations and strategies.
+          </p>
+
+          <div class="ngo-grid">
+            <div class="ngo-card">
+              <strong>Poverty</strong>
+              <span>World Vision, Heifer International.</span>
+            </div>
+            <div class="ngo-card">
+              <strong>Conflict</strong>
+              <span>International Rescue Committee, Doctors Without Borders, Mercy Corps.</span>
+            </div>
+            <div class="ngo-card">
+              <strong>Climate</strong>
+              <span>The Nature Conservancy, World Wildlife Fund, Environmental Defense Fund.</span>
+            </div>
+            <div class="ngo-card">
+              <strong>Economic justice</strong>
+              <span>Oxfam America, Action Against Hunger.</span>
+            </div>
+            <div class="ngo-card">
+              <strong>Gender equity</strong>
+              <span>CARE, UN Women.</span>
+            </div>
+            <div class="ngo-card">
+              <strong>Policy and governance</strong>
+              <span>Bread for the World.</span>
+            </div>
+            <div class="ngo-card">
+              <strong>Infrastructure</strong>
+              <span>Engineers Without Borders.</span>
+            </div>
+            <div class="ngo-card">
+              <strong>Health and social support</strong>
+              <span>UNICEF, Feeding America.</span>
+            </div>
+          </div>
+
+          <h2>The Need for Innovation</h2>
+          <p>
+            Traditional responses remain valuable, but they are not always enough for the complexity of today’s food systems. New strategies are needed to overcome structural barriers, adapt to climate pressures, and improve equitable access.
+          </p>
+
+          <ul>
+            <li><strong>Agri-tech solutions:</strong> Vertical farming, precision agriculture, and crop innovation can strengthen resilience and yields.</li>
+            <li><strong>Data analytics:</strong> Better mapping of hunger hotspots can improve resource allocation.</li>
+            <li><strong>Community-based programs:</strong> Local leadership can help build sustainable, self-reliant food systems.</li>
+            <li><strong>Economic innovation:</strong> Microcredit and related tools can help reduce poverty and expand access.</li>
+          </ul>
+
+          <div class="callout">
+            <p>Ending hunger will require not only compassion, but smarter systems, broader partnerships, and sustained innovation.</p>
+          </div>
+
+          <h2>How You Can Help</h2>
+          <ol>
+            <li><strong>Support local and global NGOs:</strong> Learn from and donate to organizations addressing hunger every day.</li>
+            <li><strong>Use tools like ShareTheMeal:</strong> Digital platforms can make direct giving faster and easier.</li>
+            <li><strong>Advocate for change:</strong> Support leaders, policies, and organizations working on food security solutions.</li>
+          </ol>
+
+          <h2>A Collective Mission</h2>
+          <p>
+            Ending hunger is both a humanitarian and systemic challenge. It is also an ethical and economic one.
+          </p>
+          <p>
+            By building stronger partnerships and embracing practical innovation, communities around the world can move closer to a future where everyone has the nourishment they need to thrive.
+          </p>
+
+          <div class="article-actions">
+            <a class="btn btn-primary" href="../../articles/">Back to Articles</a>
+            <a class="btn btn-outline" href="../../">Visit Home</a>
+          </div>
+        </article>
+
+        <aside class="article-sidebar">
+          <div class="sidebar-card">
+            <h3>Article focus</h3>
+            <p>
+              This article works well as an educational overview piece that explains hunger’s scale while connecting readers to action and partner organizations.
+            </p>
+          </div>
+
+          <div class="sidebar-card">
+            <h3>Suggested tags</h3>
+            <div class="tag-list">
+              <span class="tag">Food Insecurity</span>
+              <span class="tag">Zero Hunger</span>
+              <span class="tag">NGOs</span>
+              <span class="tag">Innovation</span>
+              <span class="tag">Advocacy</span>
+            </div>
+          </div>
+
+          <div class="sidebar-card">
+            <h3>Archive note</h3>
+            <p>
+              This article was originally published on March 8, 2025 and is being adapted into the custom Amplified Aid article archive format.
+            </p>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <script src="../../includes/header.js"></script>
+
+  <footer id="contact">
+    <div class="page footer-row">
+      <a aria-label="Amplified Aid home" class="brand" href="../../"><img alt="Amplified Aid logo" src="../../assets/images/amplified-aid.png"/></a>
+      <nav aria-label="Footer navigation" class="footer-nav">
+        <a href="../../about/">About Us</a>
+        <a href="../../zero-hunger-zone/">Zero Hunger Zone</a>
+        <a href="../../waow/">WAOW</a>
+        <a href="../../articles/" aria-current="page">Articles</a>
+       <a href="../../policies/">Policies</a>
+      </nav>
+      <p>© 2026 Amplified Aid. All rights reserved.</p>
+    </div>
+  </footer>
+<footer id="ffc-standard-footer" style="clear:both;font-size:14px;line-height:1.6;text-align:center;padding:14px 12px;position:relative;z-index:1"><nav aria-label="Policies" style="margin-bottom:6px"><a href="../../terms-of-service/" style="color:inherit;text-decoration:underline;margin:0 .5em">Terms of Service</a><a href="../../donation-policy/" style="color:inherit;text-decoration:underline;margin:0 .5em">Donation Policy</a><a href="../../vulnerability-disclosure-policy/" style="color:inherit;text-decoration:underline;margin:0 .5em">Vulnerability Disclosure</a><a href="../../security-acknowledgements/" style="color:inherit;text-decoration:underline;margin:0 .5em">Security Acknowledgements</a><a href="https://github.com/FreeForCharity/FFC-EX-amplifiedaid.org#manage-this-site" rel="noopener" style="color:inherit;text-decoration:underline;margin:0 .5em">Manage this site</a></nav><p style="margin:0">&copy; 2026 | Supported by <a href="https://freeforcharity.org" style="color:inherit;text-decoration:underline">Free For Charity</a> | <a href="#" id="ffc-cookie-settings" style="color:inherit;text-decoration:underline">Cookie settings</a></p></footer><div id="ffc-cookie-notice" role="dialog" aria-label="Cookie notice" hidden style="position:fixed;left:12px;right:12px;bottom:12px;z-index:2147483000;max-width:640px;margin:0 auto;background:#fff;color:#222;border:1px solid rgba(0,0,0,.2);border-radius:8px;box-shadow:0 4px 18px rgba(0,0,0,.2);padding:14px 16px;font-size:14px;line-height:1.5"><p style="margin:0 0 10px">This site uses cookies it needs to work and, with your consent, cookies that help us understand how visitors use it.</p><button type="button" data-ffc-consent="accept" style="margin-right:8px!important;padding:6px 14px!important;border:0!important;border-radius:4px!important;background:#333!important;color:#fff!important;cursor:pointer;font:inherit;opacity:1!important;visibility:visible!important">Accept</button><button type="button" data-ffc-consent="decline" style="padding:6px 14px!important;border:1px solid #222!important;border-radius:4px!important;background:#fff!important;color:#222!important;cursor:pointer;font:inherit;opacity:1!important;visibility:visible!important">Decline</button></div><script>(function(){var n=document.getElementById("ffc-cookie-notice");if(!n)return;var has=/(?:^|;\s*)cookie-consent=/.test(document.cookie);if(!has)n.hidden=false;function set(a){var p={necessary:true,functional:a,analytics:a,marketing:false};document.cookie="cookie-consent="+encodeURIComponent(JSON.stringify(p))+"; path=/; max-age=31536000; SameSite=Lax"+(location.protocol==="https:"?"; Secure":"");n.hidden=true;}n.addEventListener("click",function(e){var v=e.target&&e.target.getAttribute("data-ffc-consent");if(v)set(v==="accept");});var s=document.getElementById("ffc-cookie-settings");if(s)s.addEventListener("click",function(e){e.preventDefault();n.hidden=false;});})();</script><script id="ffc-brand-match">(function(){var f=document.getElementById("ffc-standard-footer");if(!f||!window.getComputedStyle)return;var g=getComputedStyle;function bg(el){while(el){var c=g(el).backgroundColor;if(c&&c!=="transparent"&&!/rgba\([^)]*,\s*0\)/.test(c))return c;el=el.parentElement;}return "";}var src=document.querySelector("#colophon,#main-footer,.site-footer,#footer,footer:not(#ffc-standard-footer)")||document.body;function down(el){var w=el.getBoundingClientRect().width,k=el.querySelectorAll("*");for(var i=0;i<k.length&&i<60;i++){var c=g(k[i]).backgroundColor;if(c&&c!=="transparent"&&!/rgba\([^)]*,\s*0\)/.test(c)&&k[i].getBoundingClientRect().width>=w*0.9)return {c:c,el:k[i]};}return null;}var s=g(src),own=g(src).backgroundColor,d=(src!==document.body&&(!own||own==="transparent"||/rgba\([^)]*,\s*0\)/.test(own)))?down(src):null;if(d)s=g(d.el);f.style.background=d?d.c:bg(src);f.style.color=s.color;f.style.fontFamily=s.fontFamily;var n=document.getElementById("ffc-cookie-notice");if(n){var b=g(document.body);n.style.fontFamily=b.fontFamily;var a=document.querySelector("main a,#content a,.entry-content a,a");var acc=n.querySelector("[data-ffc-consent=accept]");if(a&&acc){var c=g(a).color,m=/rgba?\((\d+),\s*(\d+),\s*(\d+)/.exec(c);if(m&&(0.2126*m[1]+0.7152*m[2]+0.0722*m[3])<140)acc.style.setProperty("background",c,"important");}}})();</script></body>
+</html>

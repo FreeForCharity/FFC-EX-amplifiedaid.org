@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="About and contact page for Amplified Aid, a grassroots creative action engine using music, art, storytelling, and technology to support the global fight against hunger." />
+  <meta name="theme-color" content="#0d0d0d" />
+  <title>About Us + Contact | Amplified Aid</title>
+  
+  
+  <link rel="stylesheet" href="../assets/fonts/fonts.css">
+
+  <style>
+    :root {
+      --blue: #155dff;
+      --blue-2: #0596ff;
+      --purple: #8a35ff;
+      --pink: #ef3fa6;
+      --red: #ff1717;
+      --orange: #ff6433;
+      --gold: #ffb81c;
+      --gold-2: #ffd65a;
+      --dark: #0d0d0d;
+      --ink: #10162f;
+      --text: #263149;
+      --muted: #627089;
+      --white: #ffffff;
+      --soft: #f8fbff;
+      --shadow: 0 22px 70px rgba(21, 93, 255, 0.12);
+      --radius: 28px;
+      --gradient: linear-gradient(100deg, var(--blue), var(--purple), var(--pink), var(--orange), var(--red));
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Open Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text);
+      background: linear-gradient(180deg, #fff 0%, #f8fbff 42%, #fff 100%);
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    .skip-link {
+      position: absolute;
+      top: -4rem;
+      left: 1rem;
+      background: var(--ink);
+      color: white;
+      padding: .75rem 1rem;
+      border-radius: 999px;
+      z-index: 999;
+    }
+    .skip-link:focus { top: 1rem; }
+
+    .page { width: min(1180px, calc(100% - 32px)); margin: 0 auto; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(18px);
+      background: rgba(255, 255, 255, 0.84);
+      border-bottom: 1px solid rgba(16, 22, 47, .08);
+    }
+
+    .nav {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand img { width: 68px; height: auto; object-fit: contain; }
+
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 1.35rem;
+      font-family: "Montserrat", sans-serif;
+      font-weight: 800;
+      font-size: .76rem;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+    .nav-links a { position: relative; padding: .5rem 0; }
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: .15rem;
+      width: 0;
+      height: 3px;
+      border-radius: 999px;
+      background: var(--gradient);
+      transition: width .25s ease;
+    }
+    .nav-links a:hover::after,
+    .nav-links a:focus-visible::after,
+    .nav-links a[aria-current="page"]::after { width: 100%; }
+
+    .mobile-note {
+      font-family: "Montserrat", sans-serif;
+      font-weight: 900;
+      color: var(--blue);
+      font-size: .78rem;
+      text-transform: uppercase;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: .5rem;
+      min-height: 48px;
+      padding: .85rem 1.15rem;
+      border-radius: 999px;
+      font-family: "Montserrat", sans-serif;
+      font-weight: 900;
+      font-size: .82rem;
+      text-transform: uppercase;
+      letter-spacing: .02em;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn:focus-visible { outline: 4px solid rgba(21, 93, 255, .28); outline-offset: 3px; }
+    .btn-primary { color: white; background: var(--gradient); box-shadow: 0 14px 30px rgba(255, 23, 23, .18); }
+    .btn-light { background: white; color: var(--red); }
+    .desktop-cta { display: none; }
+
+    section { padding: clamp(4.75rem, 9vw, 8rem) 0; position: relative; }
+
+    .eyebrow {
+      font-family: "Montserrat", sans-serif;
+      font-weight: 900;
+      color: var(--blue);
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      font-size: .78rem;
+      margin: 0 0 .7rem;
+    }
+
+    h1, h2, h3 {
+      font-family: "Montserrat", sans-serif;
+      color: var(--ink);
+      line-height: 1.02;
+      margin: 0;
+    }
+    h1 { font-size: clamp(3rem, 11vw, 6.4rem); font-weight: 900; letter-spacing: -.07em; }
+    h2 { font-size: clamp(2.1rem, 8vw, 4rem); font-weight: 900; letter-spacing: -.055em; }
+    h3 { font-size: 1.22rem; font-weight: 900; letter-spacing: -.03em; }
+    p { margin: 0; font-size: 1rem; line-height: 1.75; }
+    .gradient-text { background: var(--gradient); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+    .hero {
+      min-height: calc(92vh - 76px);
+      padding: clamp(5rem, 12vw, 9rem) 0;
+      display: grid;
+      align-items: center;
+      overflow: hidden;
+      isolation: isolate;
+      background:
+        linear-gradient(90deg, rgba(0,0,0,.78) 0%, rgba(0,0,0,.45) 45%, rgba(0,0,0,.12) 100%),
+        url('../assets/images/about-us-header2.png');
+      background-size: cover;
+      background-position: center center;
+      background-repeat: no-repeat;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0 0;
+      height: 180px;
+      background: linear-gradient(180deg, transparent, #f8fbff);
+      z-index: -1;
+    }
+
+    .hero-copy {
+      max-width: 820px;
+      color: white;
+    }
+    .hero-copy .eyebrow,
+    .hero-copy h1,
+    .hero-copy p {
+      color: white;
+      text-shadow: 0 16px 42px rgba(0,0,0,.3);
+    }
+    .hero-copy p {
+      margin-top: 1.25rem;
+      max-width: 47rem;
+      font-size: clamp(1.05rem, 4vw, 1.25rem);
+      font-weight: 700;
+    }
+
+    .floating-wave {
+      position: absolute;
+      inset: auto -10vw 2rem -10vw;
+      height: 150px;
+      opacity: .45;
+      background:
+        repeating-radial-gradient(ellipse at bottom left, transparent 0 18px, rgba(255,255,255,.20) 19px 20px, transparent 21px 34px),
+        repeating-radial-gradient(ellipse at bottom right, transparent 0 18px, rgba(255,184,28,.18) 19px 20px, transparent 21px 34px);
+      pointer-events: none;
+      animation: wavePulse 7s ease-in-out infinite;
+    }
+
+    .music-note {
+      position: absolute;
+      font-size: 1.9rem;
+      opacity: .72;
+      color: white;
+      filter: drop-shadow(0 10px 22px rgba(0,0,0,.32));
+      animation: drift 7s ease-in-out infinite;
+    }
+    .note-1 { top: 20%; left: 7%; }
+    .note-2 { top: 32%; right: 12%; animation-delay: 1.1s; }
+    .note-3 { bottom: 24%; left: 42%; animation-delay: 2.2s; }
+
+    .panel {
+      background: rgba(255,255,255,.88);
+      border: 1px solid rgba(16,22,47,.08);
+      box-shadow: var(--shadow);
+      border-radius: var(--radius);
+    }
+
+    .section-title {
+      text-align: center;
+      max-width: 860px;
+      margin: 0 auto 3.2rem;
+    }
+    .section-title p {
+      margin-top: 1rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .story-grid,
+    .contact-grid { display: grid; gap: 2rem; align-items: start; }
+
+    .story-card,
+    .contact-card,
+    .info-card,
+    .form-card { padding: clamp(1.5rem, 5vw, 3rem); }
+
+    .story-card p + p,
+    .story-card p + h3,
+    .story-card h3 + p { margin-top: 1.1rem; }
+
+    .story-card h3 {
+      margin-top: 2rem;
+      display: flex;
+      align-items: center;
+      gap: .65rem;
+    }
+
+    .values-grid,
+    .challenge-grid { display: grid; gap: 1rem; }
+
+    .value-card,
+    .challenge-card,
+    .quick-card {
+      padding: 1.45rem;
+      background: white;
+      border: 1px solid rgba(16,22,47,.08);
+      border-radius: 22px;
+      box-shadow: 0 16px 45px rgba(16,22,47,.07);
+    }
+
+    .icon {
+      width: 56px;
+      height: 56px;
+      display: grid;
+      place-items: center;
+      border-radius: 20px;
+      margin-bottom: 1rem;
+      background: linear-gradient(135deg, rgba(21,93,255,.12), rgba(239,63,166,.12));
+      font-size: 1.7rem;
+    }
+
+    .value-card p,
+    .challenge-card p,
+    .quick-card p {
+      margin-top: .7rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .transparency,
+    .contact-section {
+      background:
+        radial-gradient(circle at 12% 20%, rgba(21,93,255,.10), transparent 26rem),
+        radial-gradient(circle at 90% 70%, rgba(255,100,51,.10), transparent 28rem),
+        #ffffff;
+    }
+
+    .contact-card {
+      background:
+        radial-gradient(circle at top right, rgba(255,100,51,.14), transparent 16rem),
+        radial-gradient(circle at bottom left, rgba(21,93,255,.16), transparent 18rem),
+        #fff;
+    }
+
+    .contact-methods { display: grid; gap: 1rem; margin-top: 1.4rem; }
+    .contact-method {
+      padding: 1rem;
+      border-radius: 18px;
+      background: rgba(21,93,255,.06);
+      border: 1px solid rgba(21,93,255,.08);
+    }
+    .contact-method strong {
+      display: block;
+      font-family: "Montserrat", sans-serif;
+      color: var(--ink);
+      margin-bottom: .25rem;
+    }
+    .contact-method a,
+    .contact-method span { color: var(--blue); font-weight: 800; overflow-wrap: anywhere; }
+
+    .aa-forminator-wrap {
+      margin-top: 1.4rem;
+    }
+
+    .aa-forminator-wrap .forminator-ui {
+      margin-top: 0;
+    }
+
+    .aa-forminator-wrap .forminator-label {
+      font-family: "Montserrat", sans-serif !important;
+      font-weight: 900 !important;
+      color: var(--ink) !important;
+      text-transform: uppercase !important;
+      font-size: .82rem !important;
+    }
+
+    .aa-forminator-wrap input,
+    .aa-forminator-wrap select,
+    .aa-forminator-wrap textarea {
+      width: 100% !important;
+      border: 2px solid rgba(16,22,47,.10) !important;
+      background: rgba(248,251,255,.75) !important;
+      border-radius: 18px !important;
+      padding: .95rem 1rem !important;
+      color: var(--ink) !important;
+      font: inherit !important;
+    }
+
+    .aa-forminator-wrap textarea { min-height: 150px !important; }
+
+    .aa-forminator-wrap .forminator-button-submit {
+      border: 0 !important;
+      border-radius: 999px !important;
+      padding: 1rem 1.25rem !important;
+      font-family: "Montserrat", sans-serif !important;
+      font-weight: 900 !important;
+      text-transform: uppercase !important;
+      color: #fff !important;
+      background: var(--gradient) !important;
+      cursor: pointer !important;
+    }
+
+    .social-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: .8rem;
+      margin-top: 1.4rem;
+    }
+
+    .social-link {
+      display: grid;
+      place-items: center;
+      text-align: center;
+      min-height: 58px;
+      padding: .8rem;
+      border-radius: 18px;
+      background: white;
+      border: 1px solid rgba(16,22,47,.08);
+      box-shadow: 0 14px 35px rgba(16,22,47,.06);
+      font-family: "Montserrat", sans-serif;
+      font-weight: 900;
+      color: var(--ink);
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .social-link:hover { transform: translateY(-3px); box-shadow: 0 18px 42px rgba(21,93,255,.12); }
+
+    .quick-grid { display: grid; gap: 1rem; margin-top: 2rem; }
+
+    .timeline-section {
+      background:
+        radial-gradient(circle at 12% 20%, rgba(21,93,255,.10), transparent 26rem),
+        radial-gradient(circle at 90% 70%, rgba(255,100,51,.10), transparent 28rem),
+        linear-gradient(180deg, #ffffff 0%, #f8fbff 52%, #ffffff 100%);
+      padding: clamp(4.75rem, 9vw, 8rem) 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .timeline-section::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 18% 8%, rgba(138,53,255,.08), transparent 24rem),
+        radial-gradient(circle at 82% 48%, rgba(239,63,166,.08), transparent 30rem);
+      pointer-events: none;
+    }
+
+    .timeline-section .page { position: relative; z-index: 1; }
+    .timeline-section .eyebrow { text-align: center; }
+    .timeline-section h2 { text-align: center; color: var(--ink); }
+
+    .timeline-intro {
+      max-width: 760px;
+      margin: 1rem auto 4rem;
+      text-align: center;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .timeline {
+      position: relative;
+      max-width: 980px;
+      margin: auto;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 178px;
+      top: .5rem;
+      bottom: .5rem;
+      width: 4px;
+      border-radius: 999px;
+      background: var(--gradient);
+      box-shadow: 0 0 28px rgba(21,93,255,.18);
+    }
+
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 155px 1fr;
+      gap: 3.25rem;
+      margin-bottom: 1.2rem;
+      position: relative;
+      align-items: start;
+    }
+
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: 170px;
+      top: 1.25rem;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--white);
+      border: 5px solid var(--blue);
+      box-shadow: 0 0 0 8px rgba(21,93,255,.10), 0 16px 35px rgba(21,93,255,.18);
+      z-index: 2;
+    }
+
+    .timeline-date {
+      text-align: right;
+      font-family: "Montserrat", sans-serif;
+      font-weight: 900;
+      color: var(--blue);
+      line-height: 1.25;
+      padding-top: 1.15rem;
+    }
+
+    .timeline-content {
+      position: relative;
+      background:
+        linear-gradient(#fff, #fff) padding-box,
+        var(--gradient) border-box;
+      border: 1px solid transparent;
+      border-radius: 24px;
+      padding: 1.45rem 1.6rem;
+      box-shadow: 0 18px 50px rgba(16,22,47,.08);
+    }
+
+    .timeline-content::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 24px;
+      background: linear-gradient(135deg, rgba(21,93,255,.035), rgba(239,63,166,.035), rgba(255,100,51,.035));
+      pointer-events: none;
+    }
+
+    .timeline-content h3 {
+      color: var(--ink);
+      margin-bottom: .55rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .timeline-content p {
+      color: var(--muted);
+      font-weight: 600;
+      position: relative;
+      z-index: 1;
+    }
+
+    .timeline-next {
+      margin-top: 3rem;
+      padding: clamp(2rem, 5vw, 3rem);
+      text-align: center;
+      background: var(--gradient);
+      color: white;
+      border-radius: var(--radius);
+      box-shadow: 0 24px 55px rgba(239,63,166,.22);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .timeline-next::after {
+      content: "";
+      position: absolute;
+      width: 260px;
+      height: 260px;
+      right: -90px;
+      top: -120px;
+      border-radius: 50%;
+      border: 40px solid rgba(255,255,255,.14);
+    }
+
+    .timeline-next .eyebrow,
+    .timeline-next h2,
+    .timeline-next p {
+      color: white;
+      position: relative;
+      z-index: 1;
+    }
+
+    .timeline-next p {
+      max-width: 780px;
+      margin: 1rem auto 0;
+      font-weight: 600;
+    }
+
+.contact-form {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+
+.form-row {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.contact-form label {
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--blue);
+}
+
+.contact-form input,
+.contact-form select,
+.contact-form textarea {
+  width: 100%;
+  border: 1px solid rgba(21, 93, 255, 0.16);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.92);
+  padding: 0.95rem 1rem;
+  font: inherit;
+  color: var(--text);
+  outline: none;
+}
+
+.contact-form textarea {
+  min-height: 160px;
+  resize: vertical;
+}
+
+.contact-form input:focus,
+.contact-form select:focus,
+.contact-form textarea:focus {
+  border-color: rgba(21, 93, 255, 0.45);
+  box-shadow: 0 0 0 4px rgba(21, 93, 255, 0.12);
+}
+
+.contact-form button {
+  justify-self: start;
+  margin-top: 0.35rem;
+}
+
+.sr-only {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+    .cta-band {
+      margin: 0 auto clamp(3rem, 7vw, 5rem);
+      padding: clamp(1.5rem, 5vw, 3rem);
+      display: grid;
+      gap: 1.5rem;
+      align-items: center;
+      color: white;
+      background: var(--gradient);
+      border-radius: var(--radius);
+      box-shadow: 0 24px 55px rgba(239,63,166,.22);
+      overflow: hidden;
+      position: relative;
+    }
+    .cta-band::after {
+      content: "";
+      position: absolute;
+      width: 260px;
+      height: 260px;
+      right: -90px;
+      top: -120px;
+      border-radius: 50%;
+      border: 40px solid rgba(255,255,255,.14);
+    }
+    .cta-band h2,
+    .cta-band p { color: white; position: relative; }
+
+    footer {
+      padding: 2rem 0;
+      border-top: 1px solid rgba(16,22,47,.08);
+      background: rgba(255,255,255,.75);
+    }
+
+    .footer-row {
+      display: grid;
+      gap: 1.25rem;
+      align-items: center;
+      text-align: center;
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    .reveal { opacity: 0; transform: translateY(24px); animation: reveal .8s ease forwards; }
+    .delay-1 { animation-delay: .12s; }
+    .delay-2 { animation-delay: .24s; }
+    .delay-3 { animation-delay: .36s; }
+
+    @keyframes reveal { to { opacity: 1; transform: translateY(0); } }
+    @keyframes drift { 0%,100% { transform: translate(0,0) rotate(-8deg); } 50% { transform: translate(12px,-18px) rotate(10deg); } }
+    @keyframes wavePulse { 0%,100% { opacity: .36; transform: translateY(0); } 50% { opacity: .62; transform: translateY(-10px); } }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    @media (min-width: 720px) {
+      .page { width: min(1180px, calc(100% - 64px)); }
+      .story-grid { grid-template-columns: minmax(0, 1fr); }
+      .values-grid { grid-template-columns: repeat(3, 1fr); }
+      .challenge-grid { grid-template-columns: repeat(3, 1fr); }
+      .contact-grid { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); }
+      .quick-grid { grid-template-columns: repeat(3, 1fr); }
+      .social-grid { grid-template-columns: repeat(3, 1fr); }
+      .cta-band { grid-template-columns: 1.2fr .8fr; }
+      .footer-row { grid-template-columns: auto 1fr auto; text-align: left; }
+    }
+
+    @media (min-width: 980px) {
+      .nav-links, .desktop-cta { display: flex; }
+      .mobile-note { display: none; }
+      .brand img { width: 92px; }
+    }
+
+    @media (max-width: 768px) {
+      .timeline::before { left: 10px; }
+      .timeline-item { grid-template-columns: 1fr; gap: 1rem; padding-left: 2rem; }
+      .timeline-item::before { left: 2px; }
+      .timeline-date { text-align: left; }
+    }
+
+    @media (max-width: 560px) {
+      .hero {
+        min-height: 88vh;
+        background:
+          linear-gradient(180deg, rgba(0,0,0,.80) 0%, rgba(0,0,0,.58) 48%, rgba(0,0,0,.18) 100%),
+          url('../assets/images/about-us-header.png');
+        background-size: cover;
+        background-position: 63% center;
+      }
+      .hero-actions .btn { width: 100%; }
+      .timeline-content { padding: 1.35rem; }
+    }
+  </style>
+<style id="aa-phone-menu">
+.aa-menu-toggle{display:none;border:0;background:transparent;font-family:"Montserrat",sans-serif;font-weight:900;letter-spacing:.12em;color:var(--blue-2,#0596ff);font-size:.9rem;padding:.75rem;cursor:pointer}
+.aa-mobile-menu{display:none}
+.aa-mobile-menu.is-open{display:block;border-top:1px solid rgba(16,22,47,.08);background:#fff}
+.aa-mobile-menu a{display:block;padding:1rem 0;border-bottom:1px solid rgba(16,22,47,.08);font-family:"Montserrat",sans-serif;font-weight:800;text-transform:uppercase;color:var(--blue-2,#0596ff)}
+@media (max-width:979px){.aa-menu-toggle{display:block}}
+@media (min-width:980px){.aa-mobile-menu,.aa-mobile-menu.is-open{display:none}}
+</style>
+<style id="aa-wrap">h1,h2,h3{overflow-wrap:break-word;hyphens:auto}</style>
+</head>
+
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <header aria-label="Main site header">
+    <div class="page nav">
+      <a class="brand" href="../" aria-label="Amplified Aid home">
+        <img src="../assets/images/amplified-aid.png" alt="Amplified Aid" />
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="../about/" aria-current="page">About Us</a>
+        <a href="../zero-hunger-zone/">Zero Hunger Zone</a>
+        <a href="../waow/">WAOW</a>
+        <a href="../articles/">Articles</a>
+      </nav><button class="aa-menu-toggle" type="button" aria-expanded="false" aria-controls="aa-mobile-menu">MENU</button>
+    </div>
+  <nav id="aa-mobile-menu" class="aa-mobile-menu" aria-label="Mobile primary navigation"><div class="page"><a href="../about/" aria-current="page">About Us</a><a href="../zero-hunger-zone/">Zero Hunger Zone</a><a href="../waow/">WAOW</a><a href="../articles/">Articles</a></div></nav></header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="about-title">
+      <div class="floating-wave" aria-hidden="true"></div>
+      <span class="music-note note-1" aria-hidden="true">♪</span>
+      <span class="music-note note-2" aria-hidden="true">♫</span>
+      <span class="music-note note-3" aria-hidden="true">♬</span>
+
+      <div class="page">
+        <div class="hero-copy reveal">
+          <p class="eyebrow">About Us + Contact</p>
+          <h1 id="about-title">Welcome!<br><span class="gradient-text">¡Bienvenido! <br>Прывiтанне!<br> 欢迎 !</span></h1>
+        </div>
+      </div>
+    </section>
+
+    <section id="story" aria-labelledby="story-title">
+      <div class="page story-grid">
+        <article class="story-card panel reveal">
+          <p class="eyebrow">The Story Behind Amplified Aid</p>
+          <h2 id="story-title">A Simple Belief Became A Movement: <span class="gradient-text">Creativity Can Feed Change.</span></h2>
+          <br>
+
+          <p>I’m Romero Cleveland, the founder of Amplified Aid. I created this project because I believe music can do more than entertain. It can gather attention, build community, and help fund the fight against hunger.</p>
+
+          <p>Amplified Aid was inspired by the legacy of Live Aid 1985, but it is built for the streaming era. Instead of waiting for one massive concert, we are building a digital catalog of music, art, stories, and campaigns that can generate recurring support over time.</p>
+
+          <h3>🎧 Why Music?</h3>
+          <p>Music is universal, repeatable, and shareable. Every stream, playlist add, download, post, and conversation can help keep hunger relief in the cultural conversation. That is the model: turn attention into action, and action into aid.</p>
+
+          <h3>🌍 Why Hunger?</h3>
+          <p>Hunger is not just a lack of food. It is connected to conflict, poverty, climate shocks, inequality, food waste, infrastructure, policy, and access. The crisis is complex, but it is not impossible. Amplified Aid exists to make the issue easier to understand and harder to ignore.</p>
+        </article>
+      </div>
+    </section>
+
+    <section aria-labelledby="mission-title">
+      <div class="page">
+        <div class="section-title reveal">
+        <p class="eyebrow">- Our Mission, Vision, and Values -</p>
+          <h2 id="mission-title">The Mission Is Bigger Than Music.</h2>
+          <p>Music is the signal. Hunger relief is the goal. Community is the engine.</p>
+        </div>
+
+        <div class="values-grid">
+          <article class="value-card reveal delay-1">
+            <div class="icon" aria-hidden="true">🎯</div>
+            <h3>Our Mission</h3>
+            <p>To use technology and innovative ideas to create sustainable funding for the global fight against food insecurity.</p>
+          </article>
+
+          <article class="value-card reveal delay-2">
+            <div class="icon" aria-hidden="true">🚀</div>
+            <h3>Our Vision</h3>
+            <p>To aid the world in achieving the 2030 Sustainable Development Goals, especially the goal of Zero Hunger.</p>
+          </article>
+
+          <article class="value-card reveal delay-3">
+            <div class="icon" aria-hidden="true">🤝</div>
+            <h3>Our Promise</h3>
+            <p>To be honest about where we are, transparent about what we raise, and focused on supporting trusted hunger-fighting work.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="transparency" id="transparency" aria-labelledby="transparency-title">
+      <div class="page">
+        <div class="section-title reveal">
+          <p class="eyebrow">- Real Talk -</p>
+          <h2 id="transparency-title">Presently Grassroots, Not An Official Nonprofit Yet.</h2>
+          <p>Amplified Aid is still early, and that honesty is part of the foundation.</p>
+        </div>
+
+        <div class="challenge-grid">
+          <article class="challenge-card reveal delay-1">
+            <div class="icon" aria-hidden="true">🧱</div>
+            <h3>Still Building Structure</h3>
+            <p>Amplified Aid is founder-led and still developing its formal nonprofit structure, board, systems, and reporting process.</p>
+          </article>
+
+          <article class="challenge-card reveal delay-2">
+            <div class="icon" aria-hidden="true">🔍</div>
+            <h3>Clear About Relationships</h3>
+            <p>We highlight and aim to support respected hunger-relief organizations, but we avoid overstating formal partnerships.</p>
+          </article>
+
+          <article class="challenge-card reveal delay-3">
+            <div class="icon" aria-hidden="true">📈</div>
+            <h3>Transparency As We Grow</h3>
+            <p>As music revenue and campaign support grow, the goal is to publish updates, receipts, royalty snapshots, and impact notes.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="timeline-section" aria-labelledby="timeline-title">
+      <div class="page">
+        <p class="eyebrow">Our Journey</p>
+        <h2 id="timeline-title">The Road So Far</h2>
+        <p class="timeline-intro">Amplified Aid didn't appear overnight. It evolved through experimentation, collaboration, music, advocacy, and a relentless belief that creativity can help solve real-world problems.</p>
+
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-date">November 2024</div>
+            <div class="timeline-content"><h3>Live Aid Reboot Conceived</h3><p>Dreamed up a modern Live Aid and began reaching out to local universities and social justice groups.</p></div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-date">December 2024</div>
+            <div class="timeline-content"><h3>CollaborAid Founded</h3><p>Started CollaborAid, a cooperative volunteer collective that laid the foundation for what would become Amplified Aid.</p></div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-date">January 2025</div>
+            <div class="timeline-content"><h3>Renewable Collective Records</h3><p>Launched music distribution infrastructure. Partnered with SCORE mentor “K” and began transitioning toward a nonprofit model.</p></div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-date">February 2025</div>
+            <div class="timeline-content"><h3>Amplified Aid Is Born</h3><p>Scaled down, went solo, and sharpened the mission around music-driven hunger relief.</p></div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-date">March 2025</div>
+            <div class="timeline-content"><h3>First Tracks Produced</h3><p>Created the first demo tracks and the April Full album ahead of the awareness campaign launch.</p></div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-date">April 2025</div>
+            <div class="timeline-content"><h3>April Half-Full Campaign</h3><p>Launched April Fool to Full Awareness Month to advocate, raise interest, and test the nonprofit business model in the real world.</p></div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-date">June 2025</div>
+            <div class="timeline-content"><h3>Live Aid At 40 Series Begins</h3><p>Released the first full album featuring AI vocalists as part of a 40-track, 4-volume tribute to the upcoming 40th anniversary of Live Aid.</p></div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-date">July 2025</div>
+            <div class="timeline-content"><h3>40 Years of Live Aid</h3><p>Honored four decades of music-driven change with special releases and the ongoing Live Aid At 40 series.</p></div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-date">September 2025</div>
+            <div class="timeline-content"><h3>Second AI Vocalist Album</h3><p>Released a second full album featuring AI vocalists performing human-composed original lyrics.</p></div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-date">October 2025</div>
+            <div class="timeline-content"><h3>First EP Released</h3><p>Dropped Amplified Aid's first EP alongside three new instrumental albums spanning EDM, Afrobeat, and Easy Listening genres.</p></div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-date">January 2026</div>
+            <div class="timeline-content"><h3>Second EP & Final AI Tracks</h3><p>Released the second EP and the final AI-sung tracks, closing out the AI vocalist era as the catalog evolved toward new creative directions.</p></div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-date">March 2026</div>
+            <div class="timeline-content"><h3>WAOW Campaign Launch</h3><p>Introduced the We Are One World Boss Fight campaign, featuring webcomics, interactive SDG apps, and Version 3 of the Global Famine Family.</p></div>
+          </div>
+        </div>
+
+        <div class="timeline-next">
+          <p class="eyebrow">Next Timeline Destination</p>
+          <h2>Zero Hunger 2030</h2>
+          <p>Amplified Aid continues building music, art, technology, storytelling, and community-powered solutions to help create a world without hunger.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-section" id="contact" aria-labelledby="contact-title">
+      <div class="page">
+        <div class="contact-grid">
+          <aside class="contact-card panel reveal delay-1">
+            <p class="eyebrow">How to Reach Us</p>
+            <h2>Let’s Build Something Useful.</h2>
+            <p style="margin-top:1rem;color:var(--muted);font-weight:600;"><b>Amplified Aid</b> is open to mission-aligned conversations with creatives, hunger-relief advocates, educators, artists, community groups, and supporters.
+            <br>
+            <b>Please reach out to us</b> for collaboration, media, music, volunteer ideas, local hunger relief, or questions about the project.</p>
+
+            <div class="contact-methods">
+              <div class="contact-method"><strong>Email</strong><a href="mailto:support@amplifiedaid.org">support@amplifiedaid.org</a></div>
+              <div class="contact-method"><strong>Music + Social Links</strong><a href="https://linktr.ee/amplifiedaid" target="_blank" rel="noopener">linktr.ee/amplifiedaid</a></div>
+              <div class="contact-method"><strong>Based In</strong><span>Cleveland, Ohio • Global mission</span></div>
+            </div>
+
+            <div class="social-grid" aria-label="Social and music links">
+              <a class="social-link" href="https://linktr.ee/amplifiedaid" target="_blank" rel="noopener">Linktree</a>
+              <a class="social-link" href="https://open.spotify.com/artist/10VIvZM8SRi7nljw8k5Poo" target="_blank" rel="noopener">Spotify</a>
+              <a class="social-link" href="https://music.youtube.com/channel/UCpKUAF8Hnjwu0LA4gldTH6w" target="_blank" rel="noopener">YouTube</a>
+              <a class="social-link" href="https://www.instagram.com/amplifiedaid/" target="_blank" rel="noopener">Instagram</a>
+              <a class="social-link" href="https://www.facebook.com/Amplifiedaid" target="_blank" rel="noopener">Facebook</a>
+              <a class="social-link" href="https://www.tiktok.com/@amplifiedaid" target="_blank" rel="noopener">TikTok</a>
+            </div>
+          </aside>
+
+          <article class="form-card panel reveal delay-2">
+            <p class="eyebrow">Get In Touch</p>
+            <h2 id="contact-title">We Need You.</h2>
+            <p style="margin-top:1rem;color:var(--muted);font-weight:600;">Have an idea, question, collaboration pitch, or resource to share? Send it through the form below.</p>
+            <p id="form-status" class="form-status" aria-live="polite"></p>
+
+            <div class="aa-forminator-wrap">
+  <div class="aa-contact-email" style="text-align:center;padding:1.5rem 0">
+  <p style="margin:0 0 1rem">Send us a note about collaboration, media, music, volunteer ideas, local hunger relief, or questions about the project.</p>
+  <p style="margin:0 0 1.25rem"><a class="btn btn-primary" href="mailto:support@amplifiedaid.org?subject=Amplified%20Aid%20website%20inquiry">Email support@amplifiedaid.org</a></p>
+  <p style="margin:0;font-size:.9rem;opacity:.8">Opens your email app. We read every message.</p>
+</div>
+</div>
+          </article>
+        </div>
+
+        <div class="quick-grid" aria-label="Contact quick options">
+          <article class="quick-card reveal delay-1"><div class="icon" aria-hidden="true">🎤</div><h3>Artists + Creatives</h3><p>Pitch music, visuals, storytelling, design, live-stream ideas, or campaign concepts.</p></article>
+          <article class="quick-card reveal delay-2"><div class="icon" aria-hidden="true">🤝</div><h3>Partners + Community</h3><p>Start a conversation around hunger relief, education, local food security, or awareness events.</p></article>
+          <article class="quick-card reveal delay-3"><div class="icon" aria-hidden="true">📰</div><h3>Press + Media</h3><p>Request background, founder quotes, project details, or media-ready mission language.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="closing-title">
+      <div class="page">
+        <div class="cta-band reveal">
+          <div>
+            <p class="eyebrow" style="color:white;">Join the Signal</p>
+            <h2 id="closing-title">Help Turn Listening Into Lasting Impact.</h2>
+            <p>Stream the music, share the mission, and help Amplified Aid build a transparent creative engine for Zero Hunger.</p>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:center;">
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="page footer-row">
+      <a class="brand" href="../" aria-label="Amplified Aid home">
+        <img src="../assets/images/amplified-aid.png" alt="Amplified Aid" />
+      </a>
+
+      <nav class="nav-links" style="display:flex;justify-content:center;flex-wrap:wrap;" aria-label="Footer navigation">
+        <a href="../about/">About Us</a>
+        <a href="../zero-hunger-zone/">Zero Hunger Zone</a>
+        <a href="../waow/">WAOW</a>
+        <a href="../articles/">Articles</a>
+       <a href="../policies/">Policies</a>
+      </nav>
+
+      <p>© 2026 Amplified Aid. All rights reserved.</p>
+    </div>
+  </footer>
+
+  
+<footer id="ffc-standard-footer" style="clear:both;font-size:14px;line-height:1.6;text-align:center;padding:14px 12px;position:relative;z-index:1"><nav aria-label="Policies" style="margin-bottom:6px"><a href="../terms-of-service/" style="color:inherit;text-decoration:underline;margin:0 .5em">Terms of Service</a><a href="../donation-policy/" style="color:inherit;text-decoration:underline;margin:0 .5em">Donation Policy</a><a href="../vulnerability-disclosure-policy/" style="color:inherit;text-decoration:underline;margin:0 .5em">Vulnerability Disclosure</a><a href="../security-acknowledgements/" style="color:inherit;text-decoration:underline;margin:0 .5em">Security Acknowledgements</a><a href="https://github.com/FreeForCharity/FFC-EX-amplifiedaid.org#manage-this-site" rel="noopener" style="color:inherit;text-decoration:underline;margin:0 .5em">Manage this site</a></nav><p style="margin:0">&copy; 2026 | Supported by <a href="https://freeforcharity.org" style="color:inherit;text-decoration:underline">Free For Charity</a> | <a href="#" id="ffc-cookie-settings" style="color:inherit;text-decoration:underline">Cookie settings</a></p></footer><div id="ffc-cookie-notice" role="dialog" aria-label="Cookie notice" hidden style="position:fixed;left:12px;right:12px;bottom:12px;z-index:2147483000;max-width:640px;margin:0 auto;background:#fff;color:#222;border:1px solid rgba(0,0,0,.2);border-radius:8px;box-shadow:0 4px 18px rgba(0,0,0,.2);padding:14px 16px;font-size:14px;line-height:1.5"><p style="margin:0 0 10px">This site uses cookies it needs to work and, with your consent, cookies that help us understand how visitors use it.</p><button type="button" data-ffc-consent="accept" style="margin-right:8px!important;padding:6px 14px!important;border:0!important;border-radius:4px!important;background:#333!important;color:#fff!important;cursor:pointer;font:inherit;opacity:1!important;visibility:visible!important">Accept</button><button type="button" data-ffc-consent="decline" style="padding:6px 14px!important;border:1px solid #222!important;border-radius:4px!important;background:#fff!important;color:#222!important;cursor:pointer;font:inherit;opacity:1!important;visibility:visible!important">Decline</button></div><script>(function(){var n=document.getElementById("ffc-cookie-notice");if(!n)return;var has=/(?:^|;\s*)cookie-consent=/.test(document.cookie);if(!has)n.hidden=false;function set(a){var p={necessary:true,functional:a,analytics:a,marketing:false};document.cookie="cookie-consent="+encodeURIComponent(JSON.stringify(p))+"; path=/; max-age=31536000; SameSite=Lax"+(location.protocol==="https:"?"; Secure":"");n.hidden=true;}n.addEventListener("click",function(e){var v=e.target&&e.target.getAttribute("data-ffc-consent");if(v)set(v==="accept");});var s=document.getElementById("ffc-cookie-settings");if(s)s.addEventListener("click",function(e){e.preventDefault();n.hidden=false;});})();</script><script id="ffc-brand-match">(function(){var f=document.getElementById("ffc-standard-footer");if(!f||!window.getComputedStyle)return;var g=getComputedStyle;function bg(el){while(el){var c=g(el).backgroundColor;if(c&&c!=="transparent"&&!/rgba\([^)]*,\s*0\)/.test(c))return c;el=el.parentElement;}return "";}var src=document.querySelector("#colophon,#main-footer,.site-footer,#footer,footer:not(#ffc-standard-footer)")||document.body;function down(el){var w=el.getBoundingClientRect().width,k=el.querySelectorAll("*");for(var i=0;i<k.length&&i<60;i++){var c=g(k[i]).backgroundColor;if(c&&c!=="transparent"&&!/rgba\([^)]*,\s*0\)/.test(c)&&k[i].getBoundingClientRect().width>=w*0.9)return {c:c,el:k[i]};}return null;}var s=g(src),own=g(src).backgroundColor,d=(src!==document.body&&(!own||own==="transparent"||/rgba\([^)]*,\s*0\)/.test(own)))?down(src):null;if(d)s=g(d.el);f.style.background=d?d.c:bg(src);f.style.color=s.color;f.style.fontFamily=s.fontFamily;var n=document.getElementById("ffc-cookie-notice");if(n){var b=g(document.body);n.style.fontFamily=b.fontFamily;var a=document.querySelector("main a,#content a,.entry-content a,a");var acc=n.querySelector("[data-ffc-consent=accept]");if(a&&acc){var c=g(a).color,m=/rgba?\((\d+),\s*(\d+),\s*(\d+)/.exec(c);if(m&&(0.2126*m[1]+0.7152*m[2]+0.0722*m[3])<140)acc.style.setProperty("background",c,"important");}}})();</script><script id="aa-phone-menu-js">
+(function(){var b=document.querySelector('.aa-menu-toggle'),m=document.getElementById('aa-mobile-menu');if(!b||!m)return;
+b.addEventListener('click',function(){var o=m.classList.toggle('is-open');b.setAttribute('aria-expanded',String(o));});
+m.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){m.classList.remove('is-open');b.setAttribute('aria-expanded','false');});});})();
+</script>
+</body>
+</html>

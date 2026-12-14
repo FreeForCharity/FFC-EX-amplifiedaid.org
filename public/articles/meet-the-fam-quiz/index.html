@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Read the Amplified Aid archive article: From Live Aid to Lost Momentum: A Hunger Crisis Then and Now (1984-2024)." />
+  <meta name="theme-color" content="#155DFF" />
+  <title>Meet The Fam Quiz | Amplified Aid</title>
+
+  <link rel="apple-touch-icon" sizes="180x180" href="../../apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../../favicon-16x16.png">
+  <link rel="icon" href="../../favicon.ico">
+  <link rel="manifest" href="../../assets/amplified-aid.webmanifest">
+
+  
+  
+  <link rel="stylesheet" href="../../assets/fonts/fonts.css">
+  <link rel="stylesheet" href="../../includes/header.css">
+
+  <style>
+    :root{
+      --blue:#155dff;
+      --blue-2:#0596ff;
+      --purple:#8a35ff;
+      --pink:#ef3fa6;
+      --red:#ff1717;
+      --orange:#ff6433;
+      --ink:#10162f;
+      --text:#263149;
+      --muted:#627089;
+      --white:#fff;
+      --soft:#f8fbff;
+      --radius:28px;
+      --shadow:0 22px 70px rgba(21,93,255,.12);
+      --gradient:linear-gradient(100deg,var(--blue),var(--purple),var(--pink),var(--orange),var(--red));
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:"Open Sans",system-ui,sans-serif;
+      color:var(--text);
+      background:linear-gradient(180deg,#fff 0%,#f8fbff 42%,#fff 100%);
+    }
+
+    a{text-decoration:none;color:inherit}
+    img{max-width:100%;display:block}
+    .page{width:min(1100px,calc(100% - 32px));margin:0 auto}
+
+    .article-hero{
+      padding:clamp(4.25rem,9vw,7rem) 0 2rem;
+      text-align:center;
+    }
+
+    .eyebrow{
+      font-family:Montserrat,sans-serif;
+      font-weight:900;
+      color:var(--blue);
+      text-transform:uppercase;
+      letter-spacing:.08em;
+      font-size:.78rem;
+      margin:0 0 .8rem;
+    }
+
+    h1,h2,h3{
+      font-family:Montserrat,sans-serif;
+      color:var(--ink);
+      margin:0;
+      line-height:1.05;
+    }
+
+    h1{
+      font-size:clamp(2.2rem,7vw,4.8rem);
+      font-weight:900;
+      letter-spacing:-.05em;
+      max-width:13ch;
+      margin:0 auto;
+    }
+
+    .article-subtitle{
+      max-width:30ch;
+      margin:1rem auto 0;
+      font-size:clamp(1.1rem,3vw,1.5rem);
+      line-height:1.45;
+      color:var(--muted);
+      font-weight:700;
+      font-family:Montserrat,sans-serif;
+    }
+
+    .article-intro{
+      max-width:760px;
+      margin:1.25rem auto 0;
+      font-size:1rem;
+      line-height:1.8;
+      color:var(--text);
+    }
+
+    .article-shell{
+      padding:0 0 clamp(4rem,8vw,6rem);
+    }
+
+    .embed-card{
+      max-width:760px;
+      margin:0 auto;
+      background:rgba(255,255,255,.92);
+      border:1px solid rgba(16,22,47,.08);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      padding:clamp(.85rem,2vw,1.25rem);
+    }
+
+    .embed-frame{
+      width:100%;
+      min-height:720px;
+      border:0;
+      border-radius:20px;
+      background:#fff;
+    }
+
+    .article-actions{
+      display:flex;
+      justify-content:center;
+      gap:.9rem;
+      flex-wrap:wrap;
+      margin-top:1.5rem;
+    }
+
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:.5rem;
+      min-height:48px;
+      padding:.85rem 1.15rem;
+      border-radius:999px;
+      font-family:Montserrat,sans-serif;
+      font-weight:900;
+      font-size:.82rem;
+      text-transform:uppercase;
+      letter-spacing:.02em;
+      border:2px solid transparent;
+      cursor:pointer;
+      transition:transform .2s,box-shadow .2s;
+    }
+
+    .btn:hover{transform:translateY(-2px)}
+
+    .btn-primary{
+      color:#fff;
+      background:var(--gradient);
+      box-shadow:0 14px 30px rgba(255,23,23,.18);
+    }
+
+    .btn-outline{
+      color:var(--blue);
+      background:rgba(255,255,255,.92);
+      border-color:rgba(21,93,255,.28);
+    }
+
+    footer{
+      padding:2rem 0;
+      border-top:1px solid rgba(16,22,47,.08);
+      background:rgba(255,255,255,.75);
+    }
+
+    .footer-row{
+      display:grid;
+      gap:1.25rem;
+      align-items:center;
+      text-align:center;
+      color:var(--muted);
+      font-size:.9rem;
+    }
+
+    .footer-nav{
+      display:flex;
+      justify-content:center;
+      flex-wrap:wrap;
+      gap:1rem;
+      font-family:Montserrat,sans-serif;
+      font-weight:800;
+      font-size:.76rem;
+      text-transform:uppercase;
+      color:var(--blue-2);
+    }
+
+    .brand img{
+      width:68px;
+      height:auto;
+      object-fit:contain;
+      margin-inline:auto;
+    }
+
+    @media (min-width:720px){
+      .page{width:min(1100px,calc(100% - 64px))}
+      .footer-row{
+        grid-template-columns:auto 1fr auto;
+        text-align:left;
+      }
+      .brand img{
+        margin-inline:0;
+      }
+    }
+
+    @media (max-width:640px){
+      .embed-frame{
+        min-height:620px;
+      }
+    }
+  </style>
+<style id="aa-article-body">
+.aa-article-body{padding:clamp(1.25rem,4vw,2.5rem);line-height:1.75;color:var(--text,#263149)}
+.aa-article-body h2,.aa-article-body h3{font-family:"Montserrat",sans-serif;color:var(--ink,#10162f);margin:1.6em 0 .5em}
+.aa-article-body img{max-width:100%;height:auto;border-radius:18px;margin:1.25rem auto}
+.aa-article-body a{color:var(--blue,#155dff);text-decoration:underline}
+.aa-article-body ul,.aa-article-body ol{padding-left:1.25rem}
+</style>
+<style id="aa-wrap">h1,h2,h3{overflow-wrap:break-word;hyphens:auto}</style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+<header aria-label="Main site header" class="site-header">
+  <div class="page nav">
+    <a aria-label="Amplified Aid home" class="brand" href="../../">
+      <img alt="Amplified Aid" src="../../assets/images/amplified-aid.png"/>
+    </a>
+
+    <nav aria-label="Primary navigation" class="desktop-nav">
+      <a href="../../about/">About Us</a>
+      <a href="../../zero-hunger-zone/">Zero Hunger Zone</a>
+      <a href="../../waow/">WAOW</a>
+      <a href="../../articles/">Articles</a>
+    </nav>
+
+    <button
+      class="menu-toggle"
+      type="button"
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+      aria-label="Open menu"
+    >
+      MENU
+    </button>
+  </div>
+
+  <nav id="mobile-menu" class="mobile-menu" aria-label="Mobile primary navigation" hidden>
+    <div class="page mobile-menu-inner">
+      <a href="../../about/">About Us</a>
+      <a href="../../zero-hunger-zone/">Zero Hunger Zone</a>
+      <a href="../../waow/">WAOW</a>
+      <a href="../../articles/">Articles</a>
+    </div>
+  </nav>
+</header>
+  <main id="main" data-aa-fixed="1">
+    <section class="article-hero">
+      <div class="page">
+        <p class="eyebrow">Amplified Aid Archives</p>
+        <h1>Meet The Fam Quiz</h1>
+        <p class="article-subtitle">March 9, 2025 &middot; Hunger &amp; Food Security</p>
+        <p class="article-intro">Do you know the causes of global hunger? Meet the Global Famine Family.</p>
+      </div>
+    </section>
+    <section class="article-shell">
+      <div class="page">
+        <div class="embed-card aa-article-body">
+<h2>Meet the Global Famine Family</h2>
+<img src="../../assets/images/articles/global-famine-fam-9-overload-octuplets-1024x1024.png" alt="The Global Famine Family" loading="lazy">
+<p>Do you know the causes of global hunger? The Global Famine Family puts a face on each one: conflict, climate shocks, poverty, food waste, inequality and more.</p>
+<p>Our interactive quiz is being rebuilt for the new site. Until it is back, meet the whole family and the stories behind them on the WAOW page.</p>
+<p><a class="btn btn-primary" href="../../waow/">Meet the family on WAOW</a></p>
+        </div>
+        <div class="article-actions">
+          <a class="btn btn-outline" href="../../articles/">Back to Articles</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="../../includes/header.js"></script>
+
+  <footer id="contact">
+    <div class="page footer-row">
+      <a aria-label="Amplified Aid home" class="brand" href="../../"><img alt="Amplified Aid logo" src="../../assets/images/amplified-aid.png"/></a>
+      <nav aria-label="Footer navigation" class="footer-nav">
+        <a href="../../about/">About Us</a>
+        <a href="../../zero-hunger-zone/">Zero Hunger Zone</a>
+        <a href="../../waow/">WAOW</a>
+        <a href="../../articles/" aria-current="page">Articles</a>
+       <a href="../../policies/">Policies</a>
+      </nav>
+      <p>© 2026 Amplified Aid. All rights reserved.</p>
+    </div>
+  </footer>
+<footer id="ffc-standard-footer" style="clear:both;font-size:14px;line-height:1.6;text-align:center;padding:14px 12px;position:relative;z-index:1"><nav aria-label="Policies" style="margin-bottom:6px"><a href="../../terms-of-service/" style="color:inherit;text-decoration:underline;margin:0 .5em">Terms of Service</a><a href="../../donation-policy/" style="color:inherit;text-decoration:underline;margin:0 .5em">Donation Policy</a><a href="../../vulnerability-disclosure-policy/" style="color:inherit;text-decoration:underline;margin:0 .5em">Vulnerability Disclosure</a><a href="../../security-acknowledgements/" style="color:inherit;text-decoration:underline;margin:0 .5em">Security Acknowledgements</a><a href="https://github.com/FreeForCharity/FFC-EX-amplifiedaid.org#manage-this-site" rel="noopener" style="color:inherit;text-decoration:underline;margin:0 .5em">Manage this site</a></nav><p style="margin:0">&copy; 2026 | Supported by <a href="https://freeforcharity.org" style="color:inherit;text-decoration:underline">Free For Charity</a> | <a href="#" id="ffc-cookie-settings" style="color:inherit;text-decoration:underline">Cookie settings</a></p></footer><div id="ffc-cookie-notice" role="dialog" aria-label="Cookie notice" hidden style="position:fixed;left:12px;right:12px;bottom:12px;z-index:2147483000;max-width:640px;margin:0 auto;background:#fff;color:#222;border:1px solid rgba(0,0,0,.2);border-radius:8px;box-shadow:0 4px 18px rgba(0,0,0,.2);padding:14px 16px;font-size:14px;line-height:1.5"><p style="margin:0 0 10px">This site uses cookies it needs to work and, with your consent, cookies that help us understand how visitors use it.</p><button type="button" data-ffc-consent="accept" style="margin-right:8px!important;padding:6px 14px!important;border:0!important;border-radius:4px!important;background:#333!important;color:#fff!important;cursor:pointer;font:inherit;opacity:1!important;visibility:visible!important">Accept</button><button type="button" data-ffc-consent="decline" style="padding:6px 14px!important;border:1px solid #222!important;border-radius:4px!important;background:#fff!important;color:#222!important;cursor:pointer;font:inherit;opacity:1!important;visibility:visible!important">Decline</button></div><script>(function(){var n=document.getElementById("ffc-cookie-notice");if(!n)return;var has=/(?:^|;\s*)cookie-consent=/.test(document.cookie);if(!has)n.hidden=false;function set(a){var p={necessary:true,functional:a,analytics:a,marketing:false};document.cookie="cookie-consent="+encodeURIComponent(JSON.stringify(p))+"; path=/; max-age=31536000; SameSite=Lax"+(location.protocol==="https:"?"; Secure":"");n.hidden=true;}n.addEventListener("click",function(e){var v=e.target&&e.target.getAttribute("data-ffc-consent");if(v)set(v==="accept");});var s=document.getElementById("ffc-cookie-settings");if(s)s.addEventListener("click",function(e){e.preventDefault();n.hidden=false;});})();</script><script id="ffc-brand-match">(function(){var f=document.getElementById("ffc-standard-footer");if(!f||!window.getComputedStyle)return;var g=getComputedStyle;function bg(el){while(el){var c=g(el).backgroundColor;if(c&&c!=="transparent"&&!/rgba\([^)]*,\s*0\)/.test(c))return c;el=el.parentElement;}return "";}var src=document.querySelector("#colophon,#main-footer,.site-footer,#footer,footer:not(#ffc-standard-footer)")||document.body;function down(el){var w=el.getBoundingClientRect().width,k=el.querySelectorAll("*");for(var i=0;i<k.length&&i<60;i++){var c=g(k[i]).backgroundColor;if(c&&c!=="transparent"&&!/rgba\([^)]*,\s*0\)/.test(c)&&k[i].getBoundingClientRect().width>=w*0.9)return {c:c,el:k[i]};}return null;}var s=g(src),own=g(src).backgroundColor,d=(src!==document.body&&(!own||own==="transparent"||/rgba\([^)]*,\s*0\)/.test(own)))?down(src):null;if(d)s=g(d.el);f.style.background=d?d.c:bg(src);f.style.color=s.color;f.style.fontFamily=s.fontFamily;var n=document.getElementById("ffc-cookie-notice");if(n){var b=g(document.body);n.style.fontFamily=b.fontFamily;var a=document.querySelector("main a,#content a,.entry-content a,a");var acc=n.querySelector("[data-ffc-consent=accept]");if(a&&acc){var c=g(a).color,m=/rgba?\((\d+),\s*(\d+),\s*(\d+)/.exec(c);if(m&&(0.2126*m[1]+0.7152*m[2]+0.0722*m[3])<140)acc.style.setProperty("background",c,"important");}}})();</script></body>
+</html>
