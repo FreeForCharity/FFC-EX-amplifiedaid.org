@@ -21,7 +21,7 @@
 Contact: mailto:support@amplifiedaid.org
 Expires: 2027-12-31T00:00:00.000Z
 Preferred-Languages: en
-Canonical: https://amplifiedaid.org/.well-known/security.txt
-Canonical: https://amplifiedaid.org/security.txt
-Policy: https://amplifiedaid.org/vulnerability-disclosure-policy
-Acknowledgments: https://amplifiedaid.org/security-acknowledgements
+Canonical: https://freeforcharity.github.io/FFC-EX-amplifiedaid.org/.well-known/security.txt
+Canonical: https://freeforcharity.github.io/FFC-EX-amplifiedaid.org/security.txt
+Policy: https://freeforcharity.github.io/FFC-EX-amplifiedaid.org/vulnerability-disclosure-policy
+Acknowledgments: https://freeforcharity.github.io/FFC-EX-amplifiedaid.org/security-acknowledgements

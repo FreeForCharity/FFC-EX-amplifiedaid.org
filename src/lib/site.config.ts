@@ -205,7 +205,7 @@ export const siteConfig: SiteConfig = {
     'Amplified Aid uses music, art, and storytelling campaigns to raise awareness, action, and revenue for trusted organizations fighting global hunger and inequality.',
   shortDescription:
     'Amplified Aid uses music, art, and storytelling campaigns to raise awareness, action, and revenue for trusted organizations fighting global hunger and inequality.',
-  url: 'https://amplifiedaid.org',
+  url: 'https://freeforcharity.github.io',
   twitterHandle: '',
   contactEmail: 'support@amplifiedaid.org',
   keywords: ['Amplified Aid'],
