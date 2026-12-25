@@ -157,35 +157,22 @@ describe('Policy page rendering', () => {
 
   it('Donation Policy contains expected sections', () => {
     render(<DonationPolicyPage />)
-    // The one donation policy must cover deductibility, receipts and refunds,
-    // plus the gift-acceptance terms folded in from the retired FFC policy.
+    // This site takes no donations, so the policy covers only what is true of it.
     for (const heading of [
+      'Donations on This Website',
       'Tax Deductibility',
-      'Use of Donations',
-      'Gifts We Accept',
-      'Receipts and Acknowledgment',
-      'Refunds',
-      'Donor Recognition',
-      'Donor Privacy',
+      'Privacy',
+      'Changes to This Policy',
       'Contact Us',
     ]) {
       expect(screen.getByRole('heading', { level: 2, name: heading })).toBeInTheDocument()
     }
   })
 
-  it('Donation Policy promises a tax receipt only with a tax status', () => {
-    const original = siteConfig.taxStatusLabel
-    try {
-      siteConfig.taxStatusLabel = ''
-      const { container, unmount } = render(<DonationPolicyPage />)
-      expect(container.textContent).not.toMatch(/for tax purposes/)
-      unmount()
-      siteConfig.taxStatusLabel = 'a US 501c3 Non Profit'
-      const { container: recognized } = render(<DonationPolicyPage />)
-      expect(recognized.textContent).toMatch(/receipt for tax purposes/)
-    } finally {
-      siteConfig.taxStatusLabel = original
-    }
+  it('Donation Policy says the site takes no donations and promises no receipt or refund', () => {
+    const { container } = render(<DonationPolicyPage />)
+    expect(container.textContent).toContain('This website does not take donations')
+    expect(container.textContent).not.toMatch(/receipt|refund|donation page|payment partners/i)
   })
 
   it("Donation Policy publishes this organization's public city and state", () => {
@@ -202,7 +189,6 @@ describe('Policy page rendering', () => {
   it('Donation Policy has a contact email link', () => {
     const { container } = render(<DonationPolicyPage />)
     // A pending email is empty: the placeholder shows, and no empty mailto: link.
-    // The email appears twice: in the Refunds section and in Contact Us.
     if (isPending('email')) {
       for (const note of screen.getAllByText(PENDING_TEXT)) expect(note.closest('a')).toBeNull()
       expect(container.querySelector('a[href^="mailto:"]')).toBeNull()
@@ -213,14 +199,6 @@ describe('Policy page rendering', () => {
     for (const link of emailLinks) {
       expect(link.closest('a')).toHaveAttribute('href', `mailto:${siteConfig.contactEmail}`)
     }
-  })
-
-  it('Donation Policy leaves refunds to the charity’s discretion, with no fixed review window', () => {
-    const { container } = render(<DonationPolicyPage />)
-    const text = container.textContent ?? ''
-    expect(text).toContain('Donations are generally non-refundable.')
-    expect(text).toContain(`may be granted at the discretion of ${siteConfig.name}`)
-    expect(text).not.toMatch(/within 30 days/)
   })
 
   it('Security Acknowledgements renders heading', () => {

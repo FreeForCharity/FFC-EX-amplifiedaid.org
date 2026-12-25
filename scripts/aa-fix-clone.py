@@ -198,7 +198,7 @@ def fix_about():
         repl = '''<div class="aa-contact-email" style="text-align:center;padding:1.5rem 0">
   <p style="margin:0 0 1rem">Send us a note about collaboration, media, music, volunteer ideas, local hunger relief, or questions about the project.</p>
   <p style="margin:0 0 1.25rem"><a class="btn btn-primary" href="mailto:support@amplifiedaid.org?subject=Amplified%20Aid%20website%20inquiry">Email support@amplifiedaid.org</a></p>
-  <p style="margin:0;font-size:.9rem;opacity:.8">Opens your email app. We read every message.</p>
+  <p style="margin:0;font-size:.9rem;opacity:.8">Opens your email app.</p>
 </div>'''
         h = h[:i] + repl + h[j:]
         # status script that read ?sent=true from the old handler
