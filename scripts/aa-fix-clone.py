@@ -107,7 +107,7 @@ def article_page(shell, title, eyebrow, subtitle, intro, body):
 .aa-article-body{padding:clamp(1.25rem,4vw,2.5rem);line-height:1.75;color:var(--text,#263149)}
 .aa-article-body h2,.aa-article-body h3{font-family:"Montserrat",sans-serif;color:var(--ink,#10162f);margin:1.6em 0 .5em}
 .aa-article-body img{max-width:100%;height:auto;border-radius:18px;margin:1.25rem auto}
-.aa-article-body a{color:var(--blue,#155dff);text-decoration:underline}
+.aa-article-body a:not(.btn){color:var(--blue,#155dff);text-decoration:underline}
 .aa-article-body ul,.aa-article-body ol{padding-left:1.25rem}
 </style>'''
     if 'id="aa-article-body"' not in out:
